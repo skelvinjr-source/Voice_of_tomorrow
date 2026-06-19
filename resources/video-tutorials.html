@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Video Tutorials - Voices of Tomorrow</title>
+    <link rel="stylesheet" href="../styles.css">
+    <style>
+        .video-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin: 2rem 0;
+        }
+
+        .video-card {
+            background: white;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            transition: transform 0.3s;
+        }
+
+        .video-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+        }
+
+        .video-thumbnail {
+            width: 100%;
+            height: 200px;
+            background: linear-gradient(135deg, #1E3A8A, #3B82F6);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 4rem;
+            color: white;
+            position: relative;
+        }
+
+        .play-icon {
+            position: absolute;
+            font-size: 3rem;
+            opacity: 0.9;
+        }
+
+        .video-content {
+            padding: 1.5rem;
+        }
+
+        .video-card h3 {
+            color: var(--royal-blue);
+            font-size: 1.3rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .video-card p {
+            color: #666;
+            margin-bottom: 1rem;
+            line-height: 1.6;
+        }
+
+        .video-meta {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.9rem;
+            color: #999;
+            margin-top: 1rem;
+        }
+
+        .coming-soon {
+            background: #FFD700;
+            color: #1E3A8A;
+            padding: 0.25rem 0.75rem;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: bold;
+        }
+
+        .category-badge {
+            background: #e0e7ff;
+            color: #1E3A8A;
+            padding: 0.25rem 0.75rem;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            display: inline-block;
+            margin-bottom: 1rem;
+        }
+
+        .info-banner {
+            background: linear-gradient(135deg, #1E3A8A, #3B82F6);
+            color: white;
+            padding: 2rem;
+            border-radius: 12px;
+            margin: 2rem 0;
+            text-align: center;
+        }
+
+        .info-banner h3 {
+            margin-bottom: 1rem;
+            font-size: 1.8rem;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav>
+        <div class="container">
+            <a href="../index.html" class="logo">
+                🌟 Voices <span>of Tomorrow</span>
+            </a>
+            <button class="mobile-menu-toggle" id="mobileMenuToggle" aria-label="Toggle menu">
+                ☰
+            </button>
+            <ul id="mobileMenu">
+                <li><a href="../index.html">Home</a></li>
+                <li><a href="../inspiration.html">Inspiration Wall</a></li>
+                <li><a href="../learn.html" class="active">Learn & Grow</a></li>
+                <li><a href="../map.html">Global Voices</a></li>
+                <li><a href="../join.html">Join Us</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <h1>Video <span class="gold-text">Tutorials</span></h1>
+            <p>Learn leadership, project management, and changemaking skills through engaging video content</p>
+        </div>
+    </section>
+
+    <!-- Main Content -->
+    <section>
+        <div class="container">
+            <div class="info-banner">
+                <h3>📹 Video Library Coming Soon!</h3>
+                <p style="font-size: 1.1rem; margin-bottom: 1.5rem;">We're currently creating high-quality video tutorials to help you become an effective youth leader. Our video library will include step-by-step guides, interviews with successful youth changemakers, and practical workshops.</p>
+                <a href="../join.html" class="btn">Join Now to Get Notified</a>
+            </div>
+
+            <h2 class="section-title">Planned Video Series</h2>
+            <p class="section-subtitle">Here's a preview of the video content we're preparing for you</p>
+
+            <div class="video-grid">
+                <!-- Video 1 -->
+                <div class="video-card">
+                    <div class="video-thumbnail">
+                        🎯
+                        <div class="play-icon">▶</div>
+                    </div>
+                    <div class="video-content">
+                        <span class="category-badge">Leadership Basics</span>
+                        <h3>Introduction to Youth Leadership</h3>
+                        <p>Learn the fundamentals of leadership and discover your unique leadership style. Perfect for beginners!</p>
+                        <div class="video-meta">
+                            <span>⏱️ 15 minutes</span>
+                            <span class="coming-soon">Coming Soon</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Video 2 -->
+                <div class="video-card">
+                    <div class="video-thumbnail">
+                        📋
+                        <div class="play-icon">▶</div>
+                    </div>
+                    <div class="video-content">
+                        <span class="category-badge">Project Planning</span>
+                        <h3>How to Plan Your First Project</h3>
+                        <p>Step-by-step guide to planning a successful youth-led project from idea to execution.</p>
+                        <div class="video-meta">
+                            <span>⏱️ 20 minutes</span>
+                            <span class="coming-soon">Coming Soon</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Video 3 -->
+                <div class="video-card">
+                    <div class="video-thumbnail">
+                        💬
+                        <div class="play-icon">▶</div>
+                    </div>
+                    <div class="video-content">
+                        <span class="category-badge">Communication</span>
+                        <h3>Effective Communication Skills</h3>
+                        <p>Master the art of public speaking, active listening, and persuasive communication.</p>
+                        <div class="video-meta">
+                            <span>⏱️ 18 minutes</span>
+                            <span class="coming-soon">Coming Soon</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Video 4 -->
+                <div class="video-card">
+                    <div class="video-thumbnail">
+                        🤝
+                        <div class="play-icon">▶</div>
+                    </div>
+                    <div class="video-content">
+                        <span class="category-badge">Teamwork</span>
+                        <h3>Building & Managing Teams</h3>
+                        <p>Learn how to recruit volunteers, delegate tasks, and create a positive team culture.</p>
+                        <div class="video-meta">
+                            <span>⏱️ 22 minutes</span>
+                            <span class="coming-soon">Coming Soon</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Video 5 -->
+                <div class="video-card">
+                    <div class="video-thumbnail">
+                        💰
+                        <div class="play-icon">▶</div>
+                    </div>
+                    <div class="video-content">
+                        <span class="category-badge">Fundraising</span>
+                        <h3>Fundraising for Youth Projects</h3>
+                        <p>Discover creative ways to fund your project including grants, crowdfunding, and sponsorships.</p>
+                        <div class="video-meta">
+                            <span>⏱️ 25 minutes</span>
+                            <span class="coming-soon">Coming Soon</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Video 6 -->
+                <div class="video-card">
+                    <div class="video-thumbnail">
+                        📱
+                        <div class="play-icon">▶</div>
+                    </div>
+                    <div class="video-content">
+                        <span class="category-badge">Marketing</span>
+                        <h3>Social Media for Social Good</h3>
+                        <p>Use Instagram, TikTok, and other platforms to amplify your message and grow your impact.</p>
+                        <div class="video-meta">
+                            <span>⏱️ 17 minutes</span>
+                            <span class="coming-soon">Coming Soon</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Video 7 -->
+                <div class="video-card">
+                    <div class="video-thumbnail">
+                        🌟
+                        <div class="play-icon">▶</div>
+                    </div>
+                    <div class="video-content">
+                        <span class="category-badge">Success Stories</span>
+                        <h3>Interview: Maria's Library Project</h3>
+                        <p>Hear directly from Maria about how she built a mobile library serving 500+ children in Brazil.</p>
+                        <div class="video-meta">
+                            <span>⏱️ 12 minutes</span>
+                            <span class="coming-soon">Coming Soon</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Video 8 -->
+                <div class="video-card">
+                    <div class="video-thumbnail">
+                        🎓
+                        <div class="play-icon">▶</div>
+                    </div>
+                    <div class="video-content">
+                        <span class="category-badge">Workshop</span>
+                        <h3>Problem-Solving Workshop</h3>
+                        <p>Interactive workshop teaching creative problem-solving techniques for social challenges.</p>
+                        <div class="video-meta">
+                            <span>⏱️ 30 minutes</span>
+                            <span class="coming-soon">Coming Soon</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Video 9 -->
+                <div class="video-card">
+                    <div class="video-thumbnail">
+                        ⚖️
+                        <div class="play-icon">▶</div>
+                    </div>
+                    <div class="video-content">
+                        <span class="category-badge">Well-being</span>
+                        <h3>Avoiding Burnout as a Young Leader</h3>
+                        <p>Learn to balance your passion project with school, personal life, and self-care.</p>
+                        <div class="video-meta">
+                            <span>⏱️ 15 minutes</span>
+                            <span class="coming-soon">Coming Soon</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Alternative Resources -->
+    <section class="bg-light">
+        <div class="container">
+            <h2 class="section-title">Available Now: Download Resources</h2>
+            <p class="section-subtitle">While we prepare the video tutorials, check out these helpful resources</p>
+
+            <div style="display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap;">
+                <a href="leadership-toolkit.html" class="btn">Leadership Toolkit</a>
+                <a href="project-planning-templates.html" class="btn btn-outline">Project Planning Templates</a>
+                <a href="../learn.html" class="btn btn-outline">Back to Learn & Grow</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA -->
+    <section>
+        <div class="container text-center">
+            <h2 class="section-title">Want Early Access?</h2>
+            <p class="section-subtitle">
+                Join Voices of Tomorrow to be the first to know when our video tutorials launch!
+            </p>
+            <a href="../join.html" class="btn">Join the Movement</a>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>Voices of Tomorrow</h3>
+                <p>Empowering youth worldwide to share their stories, ideas, and create positive change in their communities.</p>
+            </div>
+
+            <div class="footer-section">
+                <h3>Quick Links</h3>
+                <ul>
+                    <li><a href="../index.html">Home</a></li>
+                    <li><a href="../inspiration.html">Inspiration Wall</a></li>
+                    <li><a href="../learn.html">Learn & Grow</a></li>
+                    <li><a href="../map.html">Global Voices Map</a></li>
+                    <li><a href="../join.html">Join the Movement</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-section">
+                <h3>Connect With Us</h3>
+                <ul>
+                    <li><a href="#">Facebook</a></li>
+                    <li><a href="#">Instagram</a></li>
+                    <li><a href="#">Twitter</a></li>
+                    <li><a href="#">YouTube</a></li>
+                    <li><a href="#">LinkedIn</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-section">
+                <h3>Contact</h3>
+                <ul>
+                    <li>Email: hello@voicesoftomorrow.org</li>
+                    <li>Support: support@voicesoftomorrow.org</li>
+                    <li>Partnership: partners@voicesoftomorrow.org</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <p>&copy; 2025 Voices of Tomorrow. All rights reserved. | Empowering youth to change the world, one story at a time.</p>
+        </div>
+    </footer>
+
+    <script src="../script.js"></script>
+</body>
+</html>

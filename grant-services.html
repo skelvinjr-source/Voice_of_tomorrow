@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Grant Application Services - Voices of Tomorrow</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="supabase-config.js"></script>
+    <script src="payment-config.js"></script>
+    <style>
+        .grant-hero {
+            background: linear-gradient(135deg, #10B981 0%, #059669 100%);
+            color: white;
+            padding: 4rem 2rem;
+            text-align: center;
+        }
+
+        .grant-hero h1 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .services-section {
+            max-width: 1200px;
+            margin: 3rem auto;
+            padding: 0 2rem;
+        }
+
+        .pricing-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin: 3rem 0;
+        }
+
+        .pricing-card {
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+            padding: 2rem;
+            text-align: center;
+            transition: transform 0.3s;
+            position: relative;
+        }
+
+        .pricing-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 8px 30px rgba(0,0,0,0.15);
+        }
+
+        .pricing-card.featured {
+            border: 3px solid var(--gold);
+        }
+
+        .featured-badge {
+            position: absolute;
+            top: -15px;
+            right: 20px;
+            background: var(--gold);
+            color: white;
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 600;
+        }
+
+        .pricing-card h3 {
+            color: var(--royal-blue);
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .price {
+            font-size: 2.5rem;
+            font-weight: bold;
+            color: var(--royal-blue);
+            margin: 1rem 0;
+        }
+
+        .price-note {
+            font-size: 0.9rem;
+            color: #6B7280;
+            margin-bottom: 1.5rem;
+        }
+
+        .features-list {
+            list-style: none;
+            padding: 0;
+            margin: 2rem 0;
+            text-align: left;
+        }
+
+        .features-list li {
+            padding: 0.75rem 0;
+            border-bottom: 1px solid #E5E7EB;
+        }
+
+        .features-list li:before {
+            content: "✓";
+            color: #10B981;
+            font-weight: bold;
+            margin-right: 0.5rem;
+        }
+
+        .select-btn {
+            width: 100%;
+            padding: 1rem;
+            background: var(--royal-blue);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .select-btn:hover {
+            background: #1565C0;
+            transform: scale(1.02);
+        }
+
+        .grant-opportunities {
+            margin: 4rem 0;
+        }
+
+        .grant-card {
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .grant-card h4 {
+            color: var(--royal-blue);
+            margin-bottom: 0.5rem;
+        }
+
+        .grant-meta {
+            display: flex;
+            gap: 1.5rem;
+            margin: 1rem 0;
+            font-size: 0.9rem;
+            color: #6B7280;
+            flex-wrap: wrap;
+        }
+
+        .grant-meta span {
+            display: flex;
+            align-items: center;
+            gap: 0.25rem;
+        }
+
+        .deadline-badge {
+            background: #FEF3C7;
+            color: #92400E;
+            padding: 0.25rem 0.75rem;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 600;
+        }
+
+        .apply-btn {
+            background: #10B981;
+            color: white;
+            padding: 0.75rem 1.5rem;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+
+        .apply-btn:hover {
+            background: #059669;
+        }
+
+        .success-fee-note {
+            background: #F3F4F6;
+            padding: 1.5rem;
+            border-radius: 12px;
+            margin: 2rem 0;
+            border-left: 4px solid var(--gold);
+        }
+
+        .success-fee-note h4 {
+            color: var(--royal-blue);
+            margin-bottom: 0.5rem;
+        }
+
+        .testimonials {
+            background: #F9FAFB;
+            padding: 4rem 2rem;
+            margin: 4rem 0;
+        }
+
+        .testimonial-card {
+            background: white;
+            padding: 2rem;
+            border-radius: 12px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            margin-bottom: 1.5rem;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav>
+        <div class="container">
+            <div class="logo">🌟 Voices of Tomorrow</div>
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="join.html">Join</a></li>
+                <li><a href="sponsor-marketplace.html">Sponsor Projects</a></li>
+                <li><a href="grant-services.html" class="active">Grant Services</a></li>
+                <li><a href="member-login.html">Login</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Hero -->
+    <div class="grant-hero">
+        <h1>Professional Grant Application Services</h1>
+        <p style="font-size: 1.2rem; max-width: 800px; margin: 0 auto;">Get expert help writing winning grant applications. We've helped youth secure over $500,000 in funding!</p>
+    </div>
+
+    <!-- Services & Pricing -->
+    <div class="services-section">
+        <h2 style="text-align: center; font-size: 2rem; margin-bottom: 3rem;">Our Services</h2>
+
+        <div class="pricing-grid">
+            <!-- Basic Package -->
+            <div class="pricing-card">
+                <h3>Grant Review</h3>
+                <div class="price">$99</div>
+                <div class="price-note">One-time fee</div>
+                <ul class="features-list">
+                    <li>Review your draft application</li>
+                    <li>Detailed feedback & suggestions</li>
+                    <li>Grammar & clarity improvements</li>
+                    <li>48-hour turnaround</li>
+                    <li>Email support</li>
+                </ul>
+                <button class="select-btn" onclick="selectService('review', 99)">Get Started</button>
+            </div>
+
+            <!-- Standard Package (Featured) -->
+            <div class="pricing-card featured">
+                <div class="featured-badge">Most Popular</div>
+                <h3>Full Application Writing</h3>
+                <div class="price">$249</div>
+                <div class="price-note">One-time fee</div>
+                <ul class="features-list">
+                    <li>Complete grant application writing</li>
+                    <li>Research & grant matching</li>
+                    <li>Budget preparation</li>
+                    <li>Unlimited revisions</li>
+                    <li>7-day turnaround</li>
+                    <li>Phone consultation</li>
+                </ul>
+                <button class="select-btn" onclick="selectService('full_writing', 249)">Get Started</button>
+            </div>
+
+            <!-- Premium Package -->
+            <div class="pricing-card">
+                <h3>Success-Based Partnership</h3>
+                <div class="price">10%</div>
+                <div class="price-note">Only if grant is awarded</div>
+                <ul class="features-list">
+                    <li>Everything in Full Writing</li>
+                    <li>No upfront payment</li>
+                    <li>We only earn if you win</li>
+                    <li>Grant opportunity research</li>
+                    <li>Application submission</li>
+                    <li>Follow-up support</li>
+                    <li>Dedicated grant specialist</li>
+                </ul>
+                <button class="select-btn" onclick="selectService('success_based', 0)">Get Started</button>
+            </div>
+        </div>
+
+        <!-- Success Fee Note -->
+        <div class="success-fee-note">
+            <h4>💡 How Success-Based Works</h4>
+            <p>With our Success-Based Partnership, you pay nothing upfront. We write your grant application, and if you're awarded the grant, you pay us 10% of the awarded amount. If you don't win, you owe nothing. It's risk-free!</p>
+            <p style="margin-top: 1rem;"><strong>Example:</strong> If you're awarded a $10,000 grant, you pay us $1,000 only after receiving the grant funds.</p>
+        </div>
+
+        <!-- Available Grants -->
+        <div class="grant-opportunities">
+            <h2 style="text-align: center; font-size: 2rem; margin-bottom: 2rem;">Available Grant Opportunities</h2>
+            <div id="grantsContainer">
+                <div style="text-align: center; padding: 2rem; color: #9CA3AF;">
+                    Loading available grants...
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Testimonials -->
+    <div class="testimonials">
+        <div class="container" style="max-width: 1000px;">
+            <h2 style="text-align: center; font-size: 2rem; margin-bottom: 2rem;">Success Stories</h2>
+
+            <div class="testimonial-card">
+                <p style="font-style: italic; margin-bottom: 1rem;">"The grant writing service helped me secure $15,000 for my education project! The team was professional and really understood my vision."</p>
+                <p style="font-weight: 600; color: var(--royal-blue);">- Sarah M., Education Project</p>
+            </div>
+
+            <div class="testimonial-card">
+                <p style="font-style: italic; margin-bottom: 1rem;">"I tried writing grants on my own for months with no success. Within 3 weeks of working with Voices of Tomorrow, I won my first $8,000 grant!"</p>
+                <p style="font-weight: 600; color: var(--royal-blue);">- James K., Environmental Initiative</p>
+            </div>
+
+            <div class="testimonial-card">
+                <p style="font-style: italic; margin-bottom: 1rem;">"The success-based option was perfect for me. No risk, and they delivered a winning application. Highly recommend!"</p>
+                <p style="font-weight: 600; color: var(--royal-blue);">- Maria L., Community Development</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <p>&copy; 2024 Voices of Tomorrow. Empowering Youth Worldwide.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Load grant opportunities
+        document.addEventListener('DOMContentLoaded', async function() {
+            await loadGrants();
+        });
+
+        async function loadGrants() {
+            const container = document.getElementById('grantsContainer');
+
+            try {
+                const { data, error } = await supabaseClient
+                    .from('grant_opportunities')
+                    .select('*')
+                    .eq('status', 'active')
+                    .order('deadline', { ascending: true });
+
+                if (error) throw error;
+
+                if (!data || data.length === 0) {
+                    container.innerHTML = '<p style="text-align: center; color: #9CA3AF;">No active grants available at the moment. Check back soon!</p>';
+                    return;
+                }
+
+                container.innerHTML = data.map(grant => `
+                    <div class="grant-card">
+                        <h4>${escapeHtml(grant.grant_name)}</h4>
+                        <p style="color: #6B7280; margin: 0.5rem 0;">${escapeHtml(grant.description)}</p>
+                        <div class="grant-meta">
+                            <span>🏢 ${escapeHtml(grant.organization)}</span>
+                            <span>💰 $${formatNumber(grant.amount_min)} - $${formatNumber(grant.amount_max)}</span>
+                            <span>📁 ${escapeHtml(grant.category)}</span>
+                        </div>
+                        <div style="display: flex; justify-content: space-between; align-items: center; margin-top: 1rem;">
+                            <span class="deadline-badge">⏰ Deadline: ${formatDate(grant.deadline)}</span>
+                            <button class="apply-btn" onclick="applyForGrant(${grant.id}, '${escapeHtml(grant.grant_name)}')">Apply with Help</button>
+                        </div>
+                    </div>
+                `).join('');
+
+            } catch (error) {
+                console.error('Error loading grants:', error);
+                container.innerHTML = '<p style="text-align: center; color: #EF4444;">Error loading grants. Please refresh the page.</p>';
+            }
+        }
+
+        function selectService(serviceType, fee) {
+            // Store service selection and payment details
+            sessionStorage.setItem('grantServiceType', serviceType);
+            sessionStorage.setItem('grantServiceFee', fee);
+
+            // Store payment details for payment options page
+            let serviceName = '';
+            switch(serviceType) {
+                case 'review':
+                    serviceName = 'Grant Application Review Service';
+                    break;
+                case 'full_writing':
+                    serviceName = 'Full Grant Application Writing Service';
+                    break;
+                case 'success_based':
+                    serviceName = 'Success-Based Grant Service (10% on award)';
+                    fee = 0; // No upfront fee
+                    break;
+            }
+
+            sessionStorage.setItem('paymentServiceName', serviceName);
+            sessionStorage.setItem('paymentAmount', fee);
+            sessionStorage.setItem('paymentServiceType', 'grant_service');
+
+            // Redirect to payment options (or contact form for success-based)
+            if (serviceType === 'success_based') {
+                alert('Success-Based Partnership requires a consultation. We\'ll contact you to discuss your project!');
+                window.location.href = 'contact-form.html';
+            } else {
+                window.location.href = 'payment-options.html';
+            }
+        }
+
+        function applyForGrant(grantId, grantName) {
+            // Store grant info and redirect to service request form
+            sessionStorage.setItem('selectedGrantId', grantId);
+            sessionStorage.setItem('selectedGrantName', grantName);
+            window.location.href = 'grant-service-request.html';
+        }
+
+        function escapeHtml(text) {
+            if (!text) return '';
+            const div = document.createElement('div');
+            div.textContent = text;
+            return div.innerHTML;
+        }
+
+        function formatNumber(num) {
+            return num.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ",");
+        }
+
+        function formatDate(dateString) {
+            const date = new Date(dateString);
+            return date.toLocaleDateString('en-US', { year: 'numeric', month: 'short', day: 'numeric' });
+        }
+    </script>
+</body>
+</html>

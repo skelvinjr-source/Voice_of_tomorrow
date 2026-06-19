@@ -1,0 +1,660 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Join the Movement - Voices of Tomorrow</title>
+    <link rel="stylesheet" href="styles.css">
+    <!-- Supabase JS Client -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="supabase-config.js"></script>
+    <script src="email-config.js"></script>
+    <script src="form-validation.js"></script>
+    <script src="script.js" defer></script>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav>
+        <div class="container">
+            <a href="index.html" class="logo">
+                🌟 Voices <span>of Tomorrow</span>
+            </a>
+            <button class="mobile-menu-toggle" id="mobileMenuToggle" aria-label="Toggle menu">
+                ☰
+            </button>
+            <ul id="mobileMenu">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="inspiration.html">Inspiration Wall</a></li>
+                <li><a href="learn.html">Learn & Grow</a></li>
+                <li><a href="map.html">Global Voices</a></li>
+                <li><a href="join.html" class="active">Join Us</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <h1>Join the <span class="gold-text">Movement</span></h1>
+            <p>Your voice matters. Your story matters. Your ideas can change the world. Join 50,000+ young changemakers from 120+ countries who are creating positive impact together.</p>
+        </div>
+    </section>
+
+    <!-- Why Join Section -->
+    <section class="fade-in-section">
+        <div class="container">
+            <h2 class="section-title">Why Join Voices of Tomorrow?</h2>
+            <p class="section-subtitle">
+                Become part of a global community dedicated to youth empowerment and positive change
+            </p>
+
+            <div class="card-grid">
+                <div class="card">
+                    <div class="card-image">🎤</div>
+                    <h3>Share Your Story</h3>
+                    <p>Your experiences and ideas deserve to be heard. Share your journey, inspire others, and connect with young people who understand and support your vision for change.</p>
+                </div>
+
+                <div class="card">
+                    <div class="card-image">🤝</div>
+                    <h3>Find Your Tribe</h3>
+                    <p>Connect with like-minded youth from around the world. Build friendships, find collaborators, and create a support network that believes in your potential.</p>
+                </div>
+
+                <div class="card">
+                    <div class="card-image">📚</div>
+                    <h3>Access Free Resources</h3>
+                    <p>Get access to leadership training, project toolkits, mentorship opportunities, and exclusive content designed to help you grow as a changemaker.</p>
+                </div>
+
+                <div class="card">
+                    <div class="card-image">🌟</div>
+                    <h3>Amplify Your Impact</h3>
+                    <p>Share your projects with a global audience, find funding opportunities, and get the visibility your initiatives deserve. We help good ideas reach the people who need them.</p>
+                </div>
+
+                <div class="card">
+                    <div class="card-image">💡</div>
+                    <h3>Learn & Grow</h3>
+                    <p>Access workshops, webinars, and courses on leadership, innovation, and social entrepreneurship. Learn from experts and successful youth leaders worldwide.</p>
+                </div>
+
+                <div class="card">
+                    <div class="card-image">🏆</div>
+                    <h3>Get Recognition</h3>
+                    <p>Your hard work deserves recognition. Get featured in our spotlight, apply for awards, and build a portfolio that showcases your impact and leadership.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Membership Options Section -->
+    <section class="bg-light fade-in-section">
+        <div class="container">
+            <h2 class="section-title">Choose Your Path</h2>
+            <p class="section-subtitle">
+                Whether you're just getting started or already leading a project, there's a place for you here
+            </p>
+
+            <div class="card-grid">
+                <div class="card" style="border-top-color: var(--royal-blue);">
+                    <h3 style="color: var(--royal-blue);">🌱 Explorer</h3>
+                    <p style="font-size: 1.2rem; font-weight: bold; color: var(--gold); margin: 1rem 0;">Free • Forever</p>
+                    <p>Perfect for those just starting their changemaker journey</p>
+                    <ul style="margin: 1.5rem 0; line-height: 2;">
+                        <li>✓ Access to Inspiration Wall</li>
+                        <li>✓ Basic learning resources</li>
+                        <li>✓ Community forum access</li>
+                        <li>✓ Monthly newsletter</li>
+                        <li>✓ Profile on Global Map</li>
+                    </ul>
+                    <a href="#join-form" class="btn" style="width: 100%; text-align: center;">Get Started Free</a>
+                </div>
+
+                <div class="card" style="border-top-color: var(--gold); transform: scale(1.05); box-shadow: 0 8px 30px rgba(255, 215, 0, 0.3);">
+                    <div style="background: var(--gold); color: var(--royal-blue); padding: 0.5rem; margin: -2rem -2rem 1rem -2rem; text-align: center; font-weight: bold;">
+
+                    </div>
+                    <h3 style="color: var(--gold);">🚀 Changemaker</h3>
+                    <p style="font-size: 1.2rem; font-weight: bold; color: var(--gold); margin: 1rem 0;">Free • Always</p>
+                    <p>For active youth leaders ready to make an impact</p>
+                    <ul style="margin: 1.5rem 0; line-height: 2;">
+                        <li>✓ Everything in Explorer</li>
+                        <li>✓ Submit your own stories & projects</li>
+                        <li>✓ Advanced learning courses</li>
+                        <li>✓ Mentorship matching</li>
+                        <li>✓ Networking events access</li>
+                        <li>✓ Grant & funding opportunities</li>
+                        <li>✓ Project showcase features</li>
+                    </ul>
+                    <a href="#join-form" class="btn" style="width: 100%; text-align: center;">Become a Changemaker</a>
+                </div>
+
+                <div class="card" style="border-top-color: var(--royal-blue);">
+                    <h3 style="color: var(--royal-blue);">👑 Leader</h3>
+                    <p style="font-size: 1.2rem; font-weight: bold; color: var(--gold); margin: 1rem 0;">By Application</p>
+                    <p>For established youth leaders running major projects</p>
+                    <ul style="margin: 1.5rem 0; line-height: 2;">
+                        <li>✓ Everything in Changemaker</li>
+                        <li>✓ Personal mentor assignment</li>
+                        <li>✓ Speaking opportunities</li>
+                        <li>✓ Media & PR support</li>
+                        <li>✓ Exclusive leadership retreats</li>
+                        <li>✓ Partner with NGOs & brands</li>
+                        <li>✓ Annual awards consideration</li>
+                    </ul>
+                    <a href="#join-form" class="btn btn-outline" style="width: 100%; text-align: center;">Apply Now</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Join Form Section -->
+    <section id="join-form" class="fade-in-section">
+        <div class="container" style="max-width: 700px;">
+            <h2 class="section-title">Start Your Journey Today</h2>
+            <p class="section-subtitle">
+                Fill out the form below to join our global community of young changemakers
+            </p>
+
+            <form id="memberForm" style="background: white; padding: 3rem; border-radius: 15px; box-shadow: 0 4px 20px rgba(0,0,0,0.1);">
+                <div class="form-group">
+                    <label for="name">Full Name *</label>
+                    <input type="text" id="name" name="name" required placeholder="Enter your full name">
+                </div>
+
+                <div class="form-group">
+                    <label for="email">Email Address *</label>
+                    <input type="email" id="email" name="email" required placeholder="your.email@example.com">
+                </div>
+
+                <div class="form-group">
+                    <label for="password">Create Password *</label>
+                    <input type="password" id="password" name="password" required placeholder="Create a strong password" minlength="6">
+                    <small style="color: #9CA3AF; display: block; margin-top: 0.25rem;">Minimum 6 characters</small>
+                </div>
+
+                <div class="form-group">
+                    <label for="confirmPassword">Confirm Password *</label>
+                    <input type="password" id="confirmPassword" name="confirmPassword" required placeholder="Confirm your password">
+                </div>
+
+                <div class="form-group">
+                    <label for="age">Age *</label>
+                    <input type="number" id="age" name="age" required placeholder="Your age" min="10" max="25">
+                </div>
+
+                <div class="form-group">
+                    <label for="country">Country *</label>
+                    <select id="country" name="country" required>
+                        <option value="">Select your country</option>
+                        <option value="Afghanistan">Afghanistan</option>
+                        <option value="Australia">Australia</option>
+                        <option value="Brazil">Brazil</option>
+                        <option value="Canada">Canada</option>
+                        <option value="China">China</option>
+                        <option value="Egypt">Egypt</option>
+                        <option value="France">France</option>
+                        <option value="Germany">Germany</option>
+                        <option value="India">India</option>
+                        <option value="Indonesia">Indonesia</option>
+                        <option value="Italy">Italy</option>
+                        <option value="Japan">Japan</option>
+                        <option value="Kenya">Kenya</option>
+                        <option value="Mexico">Mexico</option>
+                        <option value="Nigeria">Nigeria</option>
+                        <option value="Philippines">Philippines</option>
+                        <option value="South Africa">South Africa</option>
+                        <option value="South Korea">South Korea</option>
+                        <option value="Spain">Spain</option>
+                        <option value="United Kingdom">United Kingdom</option>
+                        <option value="United States">United States</option>
+                        <option value="Other">Other</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="membership">Membership Type *</label>
+                    <select id="membership" name="membership" required>
+                        <option value="">Select membership type</option>
+                        <option value="explorer">Explorer (Just getting started)</option>
+                        <option value="changemaker">Changemaker (I have a project/idea)</option>
+                        <option value="leader">Leader (I run an established project)</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="interests">Areas of Interest *</label>
+                    <select id="interests" name="interests" required>
+                        <option value="">Select your primary area of interest</option>
+                        <option value="education">Education</option>
+                        <option value="environment">Environment & Climate</option>
+                        <option value="health">Health & Wellness</option>
+                        <option value="technology">Technology & Innovation</option>
+                        <option value="arts">Arts & Culture</option>
+                        <option value="social-justice">Social Justice & Equality</option>
+                        <option value="poverty">Poverty & Economic Development</option>
+                        <option value="mental-health">Mental Health</option>
+                        <option value="human-rights">Human Rights</option>
+                        <option value="other">Other</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="story">Tell Us Your Story (Optional)</label>
+                    <textarea id="story" name="story" placeholder="Share your journey, your dreams, or the project you're working on. What inspires you? What change do you want to create?"></textarea>
+                    <small style="color: #9CA3AF;">This will help us match you with the right resources and community members</small>
+                </div>
+
+                <div class="form-group">
+                    <label style="display: flex; align-items: start; gap: 0.5rem; cursor: pointer;">
+                        <input type="checkbox" required style="width: auto; margin-top: 0.3rem;">
+                        <span>I agree to the Terms of Service and Privacy Policy. I understand that Voices of Tomorrow is committed to creating a safe, inclusive, and supportive community for all young people.</span>
+                    </label>
+                </div>
+
+                <div class="form-group">
+                    <label style="display: flex; align-items: start; gap: 0.5rem; cursor: pointer;">
+                        <input type="checkbox" style="width: auto; margin-top: 0.3rem;">
+                        <span>Yes! Send me updates about events, opportunities, and inspiring stories from the community.</span>
+                    </label>
+                </div>
+
+                <!-- Honeypot field for spam protection (hidden from users) -->
+                <input type="text" name="website_url" id="website_url" style="display: none;" tabindex="-1" autocomplete="off">
+
+                <button type="submit" class="btn" style="width: 100%; margin-top: 1rem;">Join the Movement</button>
+            </form>
+
+            <p style="text-align: center; margin-top: 2rem; color: #6B7280;">
+                Already a member? <a href="member-login.html" style="color: var(--royal-blue); font-weight: bold; text-decoration: none;">Sign in here</a>
+            </p>
+        </div>
+    </section>
+
+    <!-- Share Your Project Section -->
+    <section class="bg-light fade-in-section">
+        <div class="container" style="max-width: 700px;">
+            <h2 class="section-title">Have a Project to Share?</h2>
+            <p class="section-subtitle">
+                Tell us about your youth-led initiative and inspire others around the world
+            </p>
+
+            <form id="projectForm" style="background: white; padding: 3rem; border-radius: 15px; box-shadow: 0 4px 20px rgba(0,0,0,0.1);">
+                <div class="form-group">
+                    <label for="project-name">Project Name *</label>
+                    <input type="text" id="project-name" name="project-name" required placeholder="Give your project a catchy name">
+                </div>
+
+                <div class="form-group">
+                    <label for="project-category">Project Category *</label>
+                    <select id="project-category" name="project-category" required>
+                        <option value="">Select category</option>
+                        <option value="education">Education</option>
+                        <option value="environment">Environment & Climate</option>
+                        <option value="health">Health & Wellness</option>
+                        <option value="technology">Technology & Innovation</option>
+                        <option value="arts">Arts & Culture</option>
+                        <option value="social-justice">Social Justice & Equality</option>
+                        <option value="poverty">Poverty & Economic Development</option>
+                        <option value="mental-health">Mental Health</option>
+                        <option value="community">Community Development</option>
+                        <option value="other">Other</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="project-description">Project Description *</label>
+                    <textarea id="project-description" name="project-description" required placeholder="Describe your project: What problem are you solving? How are you making an impact? What have you achieved so far?"></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label for="impact">Number of People Impacted</label>
+                    <input type="number" id="impact" name="impact" placeholder="Approximate number of people helped by your project">
+                </div>
+
+                <div class="form-group">
+                    <label for="website">Project Website or Social Media (Optional)</label>
+                    <input type="url" id="website" name="website" placeholder="https://yourproject.com or social media link">
+                </div>
+
+                <div class="form-group">
+                    <label for="contact-email">Contact Email *</label>
+                    <input type="email" id="contact-email" name="contact-email" required placeholder="your.email@example.com">
+                </div>
+
+                <div class="form-group">
+                    <label for="additional">Additional Information</label>
+                    <textarea id="additional" name="additional" placeholder="Anything else you'd like us to know? Looking for collaborators? Need specific support?"></textarea>
+                </div>
+
+                <!-- Honeypot field for spam protection (hidden from users) -->
+                <input type="text" name="company_name" id="company_name" style="display: none;" tabindex="-1" autocomplete="off">
+
+                <button type="submit" class="btn" style="width: 100%; margin-top: 1rem;">Submit My Project</button>
+            </form>
+
+            <p style="text-align: center; margin-top: 2rem; color: #6B7280;">
+                All submissions are reviewed within 5-7 business days. We'll reach out if we need more information!
+            </p>
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section class="stats">
+        <div class="container">
+            <h2 style="font-size: 2.5rem; margin-bottom: 3rem;">What Our Members Say</h2>
+
+            <div class="card-grid">
+                <div style="background: rgba(255,255,255,0.1); padding: 2rem; border-radius: 15px;">
+                    <p style="font-size: 1.1rem; font-style: italic; margin-bottom: 1rem;">
+                        "Joining Voices of Tomorrow was the best decision I made. I found a community that truly understands and supports my vision. Through connections I made here, my project reached 10x more people!"
+                    </p>
+                    <p style="color: var(--gold); font-weight: bold;">- Maria, 16, Brazil</p>
+                </div>
+
+                <div style="background: rgba(255,255,255,0.1); padding: 2rem; border-radius: 15px;">
+                    <p style="font-size: 1.1rem; font-style: italic; margin-bottom: 1rem;">
+                        "The mentorship and resources I received helped me turn my small idea into a real organization. I learned so much about leadership and project management. This platform changed my life."
+                    </p>
+                    <p style="color: var(--gold); font-weight: bold;">- Ahmed, 17, Egypt</p>
+                </div>
+
+                <div style="background: rgba(255,255,255,0.1); padding: 2rem; border-radius: 15px;">
+                    <p style="font-size: 1.1rem; font-style: italic; margin-bottom: 1rem;">
+                        "I was just a teenager with a dream. Now, I'm leading a team of 50 volunteers and making real impact. This community believed in me when no one else did. Forever grateful!"
+                    </p>
+                    <p style="color: var(--gold); font-weight: bold;">- Sophie, 18, Australia</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Final CTA -->
+    <section class="fade-in-section">
+        <div class="container text-center">
+            <h2 class="section-title">Ready to Make Your Mark?</h2>
+            <p class="section-subtitle">
+                Join 50,000+ young changemakers who are turning their dreams into reality
+            </p>
+            <a href="#join-form" class="btn">Join Now - It's Free</a>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>Voices of Tomorrow</h3>
+                <p>Empowering youth worldwide to share their stories, ideas, and create positive change in their communities.</p>
+            </div>
+
+            <div class="footer-section">
+                <h3>Quick Links</h3>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="inspiration.html">Inspiration Wall</a></li>
+                    <li><a href="learn.html">Learn & Grow</a></li>
+                    <li><a href="map.html">Global Voices Map</a></li>
+                    <li><a href="join.html">Join the Movement</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-section">
+                <h3>Connect With Us</h3>
+                <ul>
+                    <li><a href="#">Facebook</a></li>
+                    <li><a href="#">Instagram</a></li>
+                    <li><a href="#">Twitter</a></li>
+                    <li><a href="#">YouTube</a></li>
+                    <li><a href="#">LinkedIn</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-section">
+                <h3>Contact</h3>
+                <ul>
+                    <li>Email: hello@voicesoftomorrow.org</li>
+                    <li>Support: support@voicesoftomorrow.org</li>
+                    <li>Partnership: partners@voicesoftomorrow.org</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <p>&copy; 2025 Voices of Tomorrow. All rights reserved. | Empowering youth to change the world, one story at a time.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Load stats from Supabase (edited via backoffice)
+        document.addEventListener('DOMContentLoaded', async function() {
+            try {
+                // Check if supabase client exists
+                if (!window.supabaseClient) {
+                    console.warn('Supabase client not available, using default stats');
+                    return;
+                }
+
+                const { data, error } = await supabaseClient
+                    .from('site_content')
+                    .select('*');
+
+                if (error) {
+                    console.error('Error loading content:', error);
+                    console.warn('Using default stats values');
+                    return;
+                }
+
+                if (!data || data.length === 0) {
+                    console.warn('No content found in database, using defaults');
+                    return;
+                }
+
+                // Convert to object
+                const content = {};
+                data.forEach(item => {
+                    content[item.key] = item.value;
+                });
+
+                // Update hero text with error checking
+                const heroText = document.querySelector('.hero p');
+                if (heroText && content.total_members && content.countries) {
+                    heroText.textContent = `Your voice matters. Your story matters. Your ideas can change the world. Join ${content.total_members} young changemakers from ${content.countries} countries who are creating positive impact together.`;
+                }
+
+                // Update final CTA text with error checking
+                const ctaText = document.querySelector('.section-subtitle');
+                if (ctaText && ctaText.textContent.includes('young changemakers') && content.total_members) {
+                    ctaText.textContent = `Join ${content.total_members} young changemakers who are turning their dreams into reality`;
+                }
+            } catch (error) {
+                console.error('Failed to load content:', error);
+                console.warn('Using default stats values');
+            }
+
+            // ===== FORM SUBMISSIONS =====
+
+            // Member Registration Form
+            const memberForm = document.getElementById('memberForm');
+            memberForm.addEventListener('submit', async function(e) {
+                e.preventDefault();
+
+                const submitBtn = this.querySelector('button[type="submit"]');
+                const originalText = submitBtn.textContent;
+                submitBtn.disabled = true;
+                submitBtn.textContent = 'Creating account...';
+
+                try {
+                    // Get password values
+                    const password = document.getElementById('password').value;
+                    const confirmPassword = document.getElementById('confirmPassword').value;
+
+                    // Validate passwords match
+                    if (password !== confirmPassword) {
+                        throw new Error('Passwords do not match. Please check and try again.');
+                    }
+
+                    const formData = {
+                        full_name: window.FormValidator.sanitizeInput(document.getElementById('name').value),
+                        email: document.getElementById('email').value.trim().toLowerCase(),
+                        age: parseInt(document.getElementById('age').value),
+                        country: document.getElementById('country').value,
+                        membership_type: document.getElementById('membership').value,
+                        interests: [document.getElementById('interests').value],
+                        story: window.FormValidator.sanitizeInput(document.getElementById('story').value) || null,
+                        honeypot: document.getElementById('website_url').value,
+                        status: 'active'
+                    };
+
+                    // Validate form data
+                    const validation = window.FormValidator.validateMemberForm(formData);
+                    if (!validation.valid) {
+                        throw new Error(validation.message);
+                    }
+
+                    // Remove honeypot before sending to database
+                    delete formData.honeypot;
+
+                    console.log('Creating Supabase Auth account...');
+
+                    // Create Supabase Auth account first
+                    const { data: authData, error: authError } = await supabaseClient.auth.signUp({
+                        email: formData.email,
+                        password: password,
+                        options: {
+                            data: {
+                                full_name: formData.full_name,
+                                role: 'member'
+                            }
+                        }
+                    });
+
+                    if (authError) throw authError;
+
+                    console.log('Auth account created, saving member data...');
+
+                    // Add auth user ID to member data
+                    formData.auth_user_id = authData.user.id;
+
+                    // Save member data to database
+                    const { data, error } = await supabaseClient
+                        .from('members')
+                        .insert([formData]);
+
+                    if (error) throw error;
+
+                    // Send welcome email via Edge Function (secure)
+                    try {
+                        const { data: functionData, error: functionError } = await supabaseClient.functions.invoke('send-welcome-email', {
+                            body: {
+                                to: formData.email,
+                                name: formData.full_name,
+                                membershipType: formData.membership_type,
+                                age: formData.age,
+                                country: formData.country,
+                                baseUrl: window.location.origin
+                            }
+                        });
+
+                        if (functionError) {
+                            console.error('Email sending error:', functionError);
+                            console.error('Error details:', JSON.stringify(functionError, null, 2));
+                            console.error('Function response:', functionData);
+                        } else {
+                            console.log('✅ Emails sent successfully:', functionData);
+                        }
+                    } catch (emailError) {
+                        console.error('Email error (non-blocking):', emailError);
+                        // Don't block registration if email fails
+                    }
+
+                    alert('🎉 Welcome to Voices of Tomorrow!\n\nYour registration was successful. Check your email for next steps!');
+                    memberForm.reset();
+
+                } catch (error) {
+                    console.error('Submission error:', error);
+                    alert('❌ Oops! Something went wrong.\n\n' + error.message + '\n\nPlease try again or contact support.');
+                } finally {
+                    submitBtn.disabled = false;
+                    submitBtn.textContent = originalText;
+                }
+            });
+
+            // Project Submission Form
+            const projectForm = document.getElementById('projectForm');
+            projectForm.addEventListener('submit', async function(e) {
+                e.preventDefault();
+
+                const submitBtn = this.querySelector('button[type="submit"]');
+                const originalText = submitBtn.textContent;
+                submitBtn.disabled = true;
+                submitBtn.textContent = 'Submitting...';
+
+                try {
+                    const formData = {
+                        project_name: window.FormValidator.sanitizeInput(document.getElementById('project-name').value),
+                        submitter_email: document.getElementById('contact-email').value.trim().toLowerCase(),
+                        category: document.getElementById('project-category').value,
+                        description: window.FormValidator.sanitizeInput(document.getElementById('project-description').value),
+                        impact_description: document.getElementById('impact').value ?
+                            `Approximately ${document.getElementById('impact').value} people impacted` : null,
+                        website: document.getElementById('website').value || null,
+                        honeypot: document.getElementById('company_name').value,
+                        status: 'pending'
+                    };
+
+                    // Validate form data
+                    const validation = window.FormValidator.validateProjectForm(formData);
+                    if (!validation.valid) {
+                        throw new Error(validation.message);
+                    }
+
+                    // Remove honeypot before sending to database
+                    delete formData.honeypot;
+
+                    console.log('Submitting project data:', formData);
+
+                    const { data, error } = await supabaseClient
+                        .from('projects')
+                        .insert([formData]);
+
+                    if (error) throw error;
+
+                    // Send project confirmation via Edge Function (secure)
+                    try {
+                        const { data: functionData, error: functionError } = await supabaseClient.functions.invoke('send-project-notification', {
+                            body: {
+                                to: formData.submitter_email,
+                                projectName: formData.project_name,
+                                category: formData.category,
+                                description: formData.description,
+                                baseUrl: window.location.origin
+                            }
+                        });
+
+                        if (functionError) {
+                            console.error('Email sending error:', functionError);
+                        } else {
+                            console.log('Emails sent successfully:', functionData);
+                        }
+                    } catch (emailError) {
+                        console.error('Email error (non-blocking):', emailError);
+                        // Don't block submission if email fails
+                    }
+
+                    alert('🚀 Project Submitted Successfully!\n\nThank you for sharing your amazing work! Our team will review your submission within 5-7 business days.\n\nWe\'ll contact you at ' + formData.submitter_email);
+                    projectForm.reset();
+
+                } catch (error) {
+                    console.error('Submission error:', error);
+                    alert('❌ Oops! Something went wrong.\n\n' + error.message + '\n\nPlease try again or contact support.');
+                } finally {
+                    submitBtn.disabled = false;
+                    submitBtn.textContent = originalText;
+                }
+            });
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Dashboard - Voices of Tomorrow</title>
+    <link rel="stylesheet" href="styles.css">
+    <!-- Supabase JS Client -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="supabase-config.js"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: #F3F4F6;
+        }
+
+        .dashboard-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        .dashboard-header {
+            background: linear-gradient(135deg, var(--royal-blue) 0%, var(--gold) 100%);
+            color: white;
+            padding: 2rem;
+            border-radius: 15px;
+            margin-bottom: 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .dashboard-header h1 {
+            font-size: 2rem;
+        }
+
+        .dashboard-header p {
+            opacity: 0.9;
+            margin-top: 0.5rem;
+        }
+
+        .header-actions {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .btn {
+            padding: 0.75rem 1.5rem;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s;
+            cursor: pointer;
+            border: none;
+            font-size: 1rem;
+        }
+
+        .btn-primary {
+            background: var(--royal-blue);
+            color: white;
+        }
+
+        .btn-outline {
+            background: transparent;
+            color: white;
+            border: 2px solid white;
+        }
+
+        .btn-outline:hover {
+            background: white;
+            color: var(--royal-blue);
+        }
+
+        .btn-danger {
+            background: #EF4444;
+            color: white;
+        }
+
+        .btn-danger:hover {
+            background: #DC2626;
+        }
+
+        .card {
+            background: white;
+            padding: 2rem;
+            border-radius: 15px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            margin-bottom: 2rem;
+        }
+
+        .card h2 {
+            color: var(--royal-blue);
+            margin-bottom: 1.5rem;
+            font-size: 1.5rem;
+        }
+
+        .profile-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .profile-field {
+            padding: 1rem;
+            background: #F9FAFB;
+            border-radius: 8px;
+        }
+
+        .profile-field label {
+            display: block;
+            font-size: 0.875rem;
+            color: #6B7280;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+        }
+
+        .profile-field .value {
+            font-size: 1.1rem;
+            color: #111827;
+            font-weight: 500;
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            font-size: 0.875rem;
+            font-weight: 600;
+        }
+
+        .badge.explorer {
+            background: #DBEAFE;
+            color: #1E40AF;
+        }
+
+        .badge.changemaker {
+            background: #FEF3C7;
+            color: #92400E;
+        }
+
+        .badge.leader {
+            background: #FEE2E2;
+            color: #991B1B;
+        }
+
+        .badge.active {
+            background: #D1FAE5;
+            color: #065F46;
+        }
+
+        .badge.pending {
+            background: #FEF3C7;
+            color: #92400E;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .stat-card {
+            background: linear-gradient(135deg, var(--royal-blue) 0%, #1565C0 100%);
+            color: white;
+            padding: 1.5rem;
+            border-radius: 12px;
+            text-align: center;
+        }
+
+        .stat-card h3 {
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-card p {
+            opacity: 0.9;
+        }
+
+        .projects-list {
+            display: grid;
+            gap: 1rem;
+        }
+
+        .project-item {
+            padding: 1.5rem;
+            background: #F9FAFB;
+            border-radius: 8px;
+            border-left: 4px solid var(--royal-blue);
+        }
+
+        .project-item h4 {
+            color: var(--royal-blue);
+            margin-bottom: 0.5rem;
+        }
+
+        .project-meta {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 3rem;
+            color: #9CA3AF;
+        }
+
+        .empty-state-icon {
+            font-size: 4rem;
+            margin-bottom: 1rem;
+        }
+
+        @media (max-width: 768px) {
+            .dashboard-header {
+                text-align: center;
+            }
+
+            .header-actions {
+                width: 100%;
+                justify-content: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="dashboard-container">
+        <!-- Header -->
+        <div class="dashboard-header">
+            <div>
+                <h1>Welcome back, <span id="memberName">Member</span>! 🌟</h1>
+                <p>Your journey as a changemaker continues here</p>
+            </div>
+            <div class="header-actions">
+                <a href="index.html" class="btn btn-outline">Home</a>
+                <button onclick="logout()" class="btn btn-danger">Logout</button>
+            </div>
+        </div>
+
+        <!-- Stats Overview -->
+        <div class="stats-grid">
+            <div class="stat-card">
+                <h3 id="projectCount">0</h3>
+                <p>Projects Submitted</p>
+            </div>
+            <div class="stat-card" style="background: linear-gradient(135deg, var(--gold) 0%, #d97706 100%);">
+                <h3 id="memberSince">2024</h3>
+                <p>Member Since</p>
+            </div>
+            <div class="stat-card" style="background: linear-gradient(135deg, #10B981 0%, #059669 100%);">
+                <h3 id="approvedCount">0</h3>
+                <p>Approved Projects</p>
+            </div>
+        </div>
+
+        <!-- Profile Information -->
+        <div class="card">
+            <h2>My Profile</h2>
+            <div class="profile-grid">
+                <div class="profile-field">
+                    <label>Full Name</label>
+                    <div class="value" id="profileName">Loading...</div>
+                </div>
+                <div class="profile-field">
+                    <label>Email</label>
+                    <div class="value" id="profileEmail">Loading...</div>
+                </div>
+                <div class="profile-field">
+                    <label>Age</label>
+                    <div class="value" id="profileAge">Loading...</div>
+                </div>
+                <div class="profile-field">
+                    <label>Country</label>
+                    <div class="value" id="profileCountry">Loading...</div>
+                </div>
+                <div class="profile-field">
+                    <label>Membership Type</label>
+                    <div class="value" id="profileMembership">Loading...</div>
+                </div>
+                <div class="profile-field">
+                    <label>Status</label>
+                    <div class="value" id="profileStatus">Loading...</div>
+                </div>
+            </div>
+            <div class="profile-field" style="grid-column: 1/-1;">
+                <label>My Story</label>
+                <div class="value" id="profileStory">No story provided yet.</div>
+            </div>
+        </div>
+
+        <!-- My Projects -->
+        <div class="card">
+            <h2>My Projects</h2>
+            <div id="projectsList" class="projects-list">
+                <div class="empty-state">
+                    <div class="empty-state-icon">📦</div>
+                    <p>Loading your projects...</p>
+                </div>
+            </div>
+            <div style="margin-top: 1.5rem; text-align: center;">
+                <a href="join.html#share-project" class="btn btn-primary">Submit New Project</a>
+            </div>
+        </div>
+
+        <!-- Quick Actions -->
+        <div class="card">
+            <h2>Quick Actions</h2>
+            <div style="display: flex; gap: 1rem; flex-wrap: wrap;">
+                <a href="inspiration.html" class="btn btn-outline" style="color: var(--royal-blue); border-color: var(--royal-blue);">Browse Inspiration Wall</a>
+                <a href="learn.html" class="btn btn-outline" style="color: var(--royal-blue); border-color: var(--royal-blue);">Learning Resources</a>
+                <a href="map.html" class="btn btn-outline" style="color: var(--royal-blue); border-color: var(--royal-blue);">Global Voices Map</a>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let currentMember = null;
+
+        // Check authentication
+        supabaseClient.auth.getSession().then(async ({ data: { session } }) => {
+            if (!session) {
+                // Not logged in, redirect to login
+                window.location.href = 'member-login.html';
+                return;
+            }
+
+            const authUserId = session.user.id;
+            console.log('Logged in user:', authUserId);
+
+            // Load member data
+            try {
+                const { data, error } = await supabaseClient
+                    .from('members')
+                    .select('*')
+                    .eq('auth_user_id', authUserId)
+                    .single();
+
+                if (error) {
+                    console.error('Error loading member:', error);
+                    // If no member record found, might be old account, try by email
+                    const { data: memberByEmail, error: emailError } = await supabaseClient
+                        .from('members')
+                        .select('*')
+                        .eq('email', session.user.email)
+                        .single();
+
+                    if (emailError) {
+                        alert('Error loading your profile. Please contact support.');
+                        return;
+                    }
+                    currentMember = memberByEmail;
+                } else {
+                    currentMember = data;
+                }
+
+                loadMemberData(currentMember);
+                loadMemberProjects(currentMember.email);
+
+            } catch (error) {
+                console.error('Failed to load member data:', error);
+                alert('Error loading your profile. Please try again.');
+            }
+        });
+
+        function loadMemberData(member) {
+            // Update header
+            document.getElementById('memberName').textContent = member.full_name.split(' ')[0];
+
+            // Update profile fields
+            document.getElementById('profileName').textContent = member.full_name;
+            document.getElementById('profileEmail').textContent = member.email;
+            document.getElementById('profileAge').textContent = member.age || 'Not provided';
+            document.getElementById('profileCountry').textContent = member.country;
+
+            // Membership type with badge
+            const membershipBadge = `<span class="badge ${member.membership_type}">${member.membership_type.charAt(0).toUpperCase() + member.membership_type.slice(1)}</span>`;
+            document.getElementById('profileMembership').innerHTML = membershipBadge;
+
+            // Status with badge
+            const statusBadge = `<span class="badge ${member.status}">${member.status.charAt(0).toUpperCase() + member.status.slice(1)}</span>`;
+            document.getElementById('profileStatus').innerHTML = statusBadge;
+
+            // Story
+            if (member.story) {
+                document.getElementById('profileStory').textContent = member.story;
+            }
+
+            // Member since
+            const joinYear = new Date(member.created_at).getFullYear();
+            document.getElementById('memberSince').textContent = joinYear;
+        }
+
+        async function loadMemberProjects(email) {
+            try {
+                const { data, error } = await supabaseClient
+                    .from('projects')
+                    .select('*')
+                    .eq('submitter_email', email)
+                    .order('created_at', { ascending: false });
+
+                if (error) throw error;
+
+                // Update counts
+                document.getElementById('projectCount').textContent = data.length;
+                const approvedCount = data.filter(p => p.status === 'approved').length;
+                document.getElementById('approvedCount').textContent = approvedCount;
+
+                // Display projects
+                const projectsList = document.getElementById('projectsList');
+
+                if (data.length === 0) {
+                    projectsList.innerHTML = `
+                        <div class="empty-state">
+                            <div class="empty-state-icon">🚀</div>
+                            <p>You haven't submitted any projects yet.</p>
+                            <p style="margin-top: 0.5rem; font-size: 0.9rem;">Share your amazing work with the community!</p>
+                        </div>
+                    `;
+                    return;
+                }
+
+                projectsList.innerHTML = data.map(project => `
+                    <div class="project-item">
+                        <h4>${project.project_name}</h4>
+                        <p style="color: #6B7280; margin: 0.5rem 0;">${project.description.substring(0, 150)}${project.description.length > 150 ? '...' : ''}</p>
+                        <div class="project-meta">
+                            <span class="badge ${project.status}">${project.status.charAt(0).toUpperCase() + project.status.slice(1)}</span>
+                            <span style="color: #6B7280;">📁 ${project.category}</span>
+                            <span style="color: #6B7280;">📅 ${new Date(project.created_at).toLocaleDateString()}</span>
+                        </div>
+                    </div>
+                `).join('');
+
+            } catch (error) {
+                console.error('Error loading projects:', error);
+                document.getElementById('projectsList').innerHTML = `
+                    <div class="empty-state">
+                        <p style="color: #EF4444;">Error loading projects. Please refresh the page.</p>
+                    </div>
+                `;
+            }
+        }
+
+        async function logout() {
+            const { error } = await supabaseClient.auth.signOut();
+            if (error) {
+                console.error('Logout error:', error);
+                alert('Error logging out. Please try again.');
+            } else {
+                window.location.href = 'index.html';
+            }
+        }
+    </script>
+</body>
+</html>

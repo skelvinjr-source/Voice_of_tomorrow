@@ -1,0 +1,726 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Project Planning Templates - Voices of Tomorrow</title>
+    <style>
+        @media print {
+            .no-print { display: none; }
+            body { margin: 0; padding: 20mm; }
+            .page-break { page-break-before: always; }
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: #f5f5f5;
+            padding: 2rem;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: white;
+            padding: 3rem;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .header {
+            text-align: center;
+            border-bottom: 3px solid #1E3A8A;
+            padding-bottom: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .header h1 {
+            color: #1E3A8A;
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .header .subtitle {
+            color: #FFD700;
+            font-size: 1.2rem;
+            font-weight: bold;
+        }
+
+        h2 {
+            color: #1E3A8A;
+            font-size: 1.8rem;
+            margin-top: 2.5rem;
+            margin-bottom: 1rem;
+            border-left: 4px solid #FFD700;
+            padding-left: 1rem;
+        }
+
+        h3 {
+            color: #1E3A8A;
+            font-size: 1.3rem;
+            margin-top: 1.5rem;
+            margin-bottom: 0.8rem;
+        }
+
+        p {
+            margin-bottom: 1rem;
+        }
+
+        .template {
+            background: #f8f9fa;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            padding: 2rem;
+            margin: 2rem 0;
+        }
+
+        .template h3 {
+            margin-top: 0;
+            background: #1E3A8A;
+            color: white;
+            padding: 1rem;
+            margin: -2rem -2rem 1.5rem -2rem;
+            border-radius: 6px 6px 0 0;
+        }
+
+        .field {
+            margin-bottom: 1.5rem;
+        }
+
+        .field label {
+            display: block;
+            font-weight: bold;
+            color: #1E3A8A;
+            margin-bottom: 0.5rem;
+        }
+
+        .field input[type="text"],
+        .field textarea {
+            width: 100%;
+            padding: 0.75rem;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-family: inherit;
+            font-size: 1rem;
+        }
+
+        .field textarea {
+            min-height: 100px;
+            resize: vertical;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 1.5rem 0;
+        }
+
+        th, td {
+            padding: 1rem;
+            border: 1px solid #ddd;
+            text-align: left;
+        }
+
+        th {
+            background: #1E3A8A;
+            color: white;
+            font-weight: bold;
+        }
+
+        td input[type="text"] {
+            width: 100%;
+            padding: 0.5rem;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+        }
+
+        .checklist {
+            list-style: none;
+            padding-left: 0;
+        }
+
+        .checklist li {
+            padding: 0.75rem;
+            border-bottom: 1px dashed #ddd;
+        }
+
+        .checklist li::before {
+            content: "☐ ";
+            font-size: 1.3rem;
+            margin-right: 0.5rem;
+            color: #FFD700;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 1rem 2rem;
+            background: #1E3A8A;
+            color: white;
+            text-decoration: none;
+            border-radius: 5px;
+            margin: 0.5rem;
+            font-weight: bold;
+            border: none;
+            cursor: pointer;
+        }
+
+        .btn:hover {
+            background: #FFD700;
+            color: #1E3A8A;
+        }
+
+        .btn-outline {
+            background: white;
+            border: 2px solid #1E3A8A;
+            color: #1E3A8A;
+        }
+
+        .actions {
+            text-align: center;
+            margin: 2rem 0;
+            padding: 2rem;
+            background: #f8f9fa;
+            border-radius: 8px;
+        }
+
+        .info-box {
+            background: #e8f4f8;
+            border-left: 4px solid #1E3A8A;
+            padding: 1.5rem;
+            margin: 1.5rem 0;
+        }
+
+        .footer {
+            text-align: center;
+            margin-top: 3rem;
+            padding-top: 2rem;
+            border-top: 2px solid #e0e0e0;
+            color: #666;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>📋 Project Planning Templates</h1>
+            <p class="subtitle">Voices of Tomorrow</p>
+            <p style="margin-top: 1rem; color: #666;">Professional templates to plan, execute, and track your youth-led projects</p>
+        </div>
+
+        <div class="actions no-print">
+            <button onclick="window.print()" class="btn">📄 Print / Save as PDF</button>
+            <a href="../learn.html" class="btn btn-outline">← Back to Learn & Grow</a>
+        </div>
+
+        <div class="info-box">
+            <strong>📌 How to Use These Templates:</strong>
+            <ul>
+                <li>Print this page or save it as a PDF</li>
+                <li>Fill out each template for your project</li>
+                <li>Review and update regularly as your project progresses</li>
+                <li>Share with your team to keep everyone aligned</li>
+            </ul>
+        </div>
+
+        <!-- Template 1: Project Overview -->
+        <div class="template page-break">
+            <h3>Template 1: Project Overview</h3>
+
+            <div class="field">
+                <label>Project Name:</label>
+                <input type="text" placeholder="Give your project a memorable name">
+            </div>
+
+            <div class="field">
+                <label>Project Leader(s):</label>
+                <input type="text" placeholder="Your name and contact info">
+            </div>
+
+            <div class="field">
+                <label>Project Category:</label>
+                <input type="text" placeholder="e.g., Education, Environment, Health, Arts, Technology">
+            </div>
+
+            <div class="field">
+                <label>Project Summary (Elevator Pitch):</label>
+                <textarea placeholder="In 2-3 sentences, what is your project about? What problem does it solve?"></textarea>
+            </div>
+
+            <div class="field">
+                <label>Why This Project Matters:</label>
+                <textarea placeholder="Why is this problem important? Who will benefit?"></textarea>
+            </div>
+
+            <div class="field">
+                <label>Target Audience/Beneficiaries:</label>
+                <textarea placeholder="Who will your project help or reach?"></textarea>
+            </div>
+
+            <div class="field">
+                <label>Project Duration:</label>
+                <input type="text" placeholder="Start Date - End Date">
+            </div>
+
+            <div class="field">
+                <label>SMART Goal:</label>
+                <textarea placeholder="Write one main goal that is Specific, Measurable, Achievable, Relevant, and Time-bound"></textarea>
+            </div>
+        </div>
+
+        <!-- Template 2: Team & Resources -->
+        <div class="template page-break">
+            <h3>Template 2: Team & Resources Planning</h3>
+
+            <h4 style="margin-top: 1.5rem;">Team Members</h4>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Name</th>
+                        <th>Role</th>
+                        <th>Responsibilities</th>
+                        <th>Contact</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><input type="text"></td>
+                        <td><input type="text"></td>
+                        <td><input type="text"></td>
+                        <td><input type="text"></td>
+                    </tr>
+                    <tr>
+                        <td><input type="text"></td>
+                        <td><input type="text"></td>
+                        <td><input type="text"></td>
+                        <td><input type="text"></td>
+                    </tr>
+                    <tr>
+                        <td><input type="text"></td>
+                        <td><input type="text"></td>
+                        <td><input type="text"></td>
+                        <td><input type="text"></td>
+                    </tr>
+                    <tr>
+                        <td><input type="text"></td>
+                        <td><input type="text"></td>
+                        <td><input type="text"></td>
+                        <td><input type="text"></td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <h4 style="margin-top: 2rem;">Resources Needed</h4>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Resource Type</th>
+                        <th>Details</th>
+                        <th>Cost</th>
+                        <th>Where to Get It</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Materials</td>
+                        <td><input type="text"></td>
+                        <td><input type="text"></td>
+                        <td><input type="text"></td>
+                    </tr>
+                    <tr>
+                        <td>Equipment</td>
+                        <td><input type="text"></td>
+                        <td><input type="text"></td>
+                        <td><input type="text"></td>
+                    </tr>
+                    <tr>
+                        <td>Venue/Space</td>
+                        <td><input type="text"></td>
+                        <td><input type="text"></td>
+                        <td><input type="text"></td>
+                    </tr>
+                    <tr>
+                        <td>Technology</td>
+                        <td><input type="text"></td>
+                        <td><input type="text"></td>
+                        <td><input type="text"></td>
+                    </tr>
+                    <tr>
+                        <td>Other</td>
+                        <td><input type="text"></td>
+                        <td><input type="text"></td>
+                        <td><input type="text"></td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <div class="field" style="margin-top: 2rem;">
+                <label>Total Budget Needed:</label>
+                <input type="text" placeholder="$____">
+            </div>
+
+            <div class="field">
+                <label>Funding Sources:</label>
+                <textarea placeholder="Where will you get funding? (personal savings, fundraising, grants, donations, sponsors)"></textarea>
+            </div>
+        </div>
+
+        <!-- Template 3: Timeline & Milestones -->
+        <div class="template page-break">
+            <h3>Template 3: Project Timeline & Milestones</h3>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Phase</th>
+                        <th>Milestone/Task</th>
+                        <th>Deadline</th>
+                        <th>Person Responsible</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td rowspan="3" style="vertical-align: top;"><strong>Planning</strong></td>
+                        <td><input type="text" placeholder="e.g., Complete research"></td>
+                        <td><input type="text"></td>
+                        <td><input type="text"></td>
+                        <td><input type="text" placeholder="Not started/In progress/Done"></td>
+                    </tr>
+                    <tr>
+                        <td><input type="text" placeholder="e.g., Finalize budget"></td>
+                        <td><input type="text"></td>
+                        <td><input type="text"></td>
+                        <td><input type="text"></td>
+                    </tr>
+                    <tr>
+                        <td><input type="text" placeholder="e.g., Form team"></td>
+                        <td><input type="text"></td>
+                        <td><input type="text"></td>
+                        <td><input type="text"></td>
+                    </tr>
+                    <tr>
+                        <td rowspan="3" style="vertical-align: top;"><strong>Preparation</strong></td>
+                        <td><input type="text" placeholder="e.g., Secure funding"></td>
+                        <td><input type="text"></td>
+                        <td><input type="text"></td>
+                        <td><input type="text"></td>
+                    </tr>
+                    <tr>
+                        <td><input type="text" placeholder="e.g., Get materials"></td>
+                        <td><input type="text"></td>
+                        <td><input type="text"></td>
+                        <td><input type="text"></td>
+                    </tr>
+                    <tr>
+                        <td><input type="text" placeholder="e.g., Promote project"></td>
+                        <td><input type="text"></td>
+                        <td><input type="text"></td>
+                        <td><input type="text"></td>
+                    </tr>
+                    <tr>
+                        <td rowspan="3" style="vertical-align: top;"><strong>Execution</strong></td>
+                        <td><input type="text" placeholder="e.g., Launch event"></td>
+                        <td><input type="text"></td>
+                        <td><input type="text"></td>
+                        <td><input type="text"></td>
+                    </tr>
+                    <tr>
+                        <td><input type="text" placeholder="e.g., Deliver activities"></td>
+                        <td><input type="text"></td>
+                        <td><input type="text"></td>
+                        <td><input type="text"></td>
+                    </tr>
+                    <tr>
+                        <td><input type="text" placeholder="e.g., Collect feedback"></td>
+                        <td><input type="text"></td>
+                        <td><input type="text"></td>
+                        <td><input type="text"></td>
+                    </tr>
+                    <tr>
+                        <td rowspan="2" style="vertical-align: top;"><strong>Wrap-Up</strong></td>
+                        <td><input type="text" placeholder="e.g., Evaluate results"></td>
+                        <td><input type="text"></td>
+                        <td><input type="text"></td>
+                        <td><input type="text"></td>
+                    </tr>
+                    <tr>
+                        <td><input type="text" placeholder="e.g., Share outcomes"></td>
+                        <td><input type="text"></td>
+                        <td><input type="text"></td>
+                        <td><input type="text"></td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <!-- Template 4: Risk Management -->
+        <div class="template page-break">
+            <h3>Template 4: Risk Management Plan</h3>
+
+            <p>Identify potential challenges and how you'll handle them:</p>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Potential Risk</th>
+                        <th>Likelihood (Low/Med/High)</th>
+                        <th>Impact (Low/Med/High)</th>
+                        <th>Prevention Strategy</th>
+                        <th>Backup Plan</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><input type="text" placeholder="e.g., Bad weather"></td>
+                        <td><input type="text"></td>
+                        <td><input type="text"></td>
+                        <td><input type="text" placeholder="What can you do to prevent it?"></td>
+                        <td><input type="text" placeholder="What if it happens anyway?"></td>
+                    </tr>
+                    <tr>
+                        <td><input type="text" placeholder="e.g., Low turnout"></td>
+                        <td><input type="text"></td>
+                        <td><input type="text"></td>
+                        <td><input type="text"></td>
+                        <td><input type="text"></td>
+                    </tr>
+                    <tr>
+                        <td><input type="text" placeholder="e.g., Budget shortage"></td>
+                        <td><input type="text"></td>
+                        <td><input type="text"></td>
+                        <td><input type="text"></td>
+                        <td><input type="text"></td>
+                    </tr>
+                    <tr>
+                        <td><input type="text" placeholder="e.g., Team member quits"></td>
+                        <td><input type="text"></td>
+                        <td><input type="text"></td>
+                        <td><input type="text"></td>
+                        <td><input type="text"></td>
+                    </tr>
+                    <tr>
+                        <td><input type="text" placeholder="e.g., Equipment failure"></td>
+                        <td><input type="text"></td>
+                        <td><input type="text"></td>
+                        <td><input type="text"></td>
+                        <td><input type="text"></td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <!-- Template 5: Communication Plan -->
+        <div class="template page-break">
+            <h3>Template 5: Communication & Promotion Plan</h3>
+
+            <div class="field">
+                <label>Key Message:</label>
+                <textarea placeholder="What's the main message you want people to know about your project?"></textarea>
+            </div>
+
+            <h4 style="margin-top: 1.5rem;">Communication Channels</h4>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Channel</th>
+                        <th>Target Audience</th>
+                        <th>Frequency</th>
+                        <th>Person Responsible</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Social Media (Instagram, TikTok, etc.)</td>
+                        <td><input type="text"></td>
+                        <td><input type="text"></td>
+                        <td><input type="text"></td>
+                    </tr>
+                    <tr>
+                        <td>School Announcements</td>
+                        <td><input type="text"></td>
+                        <td><input type="text"></td>
+                        <td><input type="text"></td>
+                    </tr>
+                    <tr>
+                        <td>Posters/Flyers</td>
+                        <td><input type="text"></td>
+                        <td><input type="text"></td>
+                        <td><input type="text"></td>
+                    </tr>
+                    <tr>
+                        <td>Email/Newsletter</td>
+                        <td><input type="text"></td>
+                        <td><input type="text"></td>
+                        <td><input type="text"></td>
+                    </tr>
+                    <tr>
+                        <td>Word of Mouth</td>
+                        <td><input type="text"></td>
+                        <td><input type="text"></td>
+                        <td><input type="text"></td>
+                    </tr>
+                    <tr>
+                        <td>Local Media</td>
+                        <td><input type="text"></td>
+                        <td><input type="text"></td>
+                        <td><input type="text"></td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <h4 style="margin-top: 2rem;">Stakeholders to Keep Informed</h4>
+            <ul class="checklist">
+                <li>Parents/Guardians __________________</li>
+                <li>School Administration __________________</li>
+                <li>Community Leaders __________________</li>
+                <li>Sponsors/Donors __________________</li>
+                <li>Volunteers __________________</li>
+                <li>Media Contacts __________________</li>
+                <li>Partners/Collaborators __________________</li>
+            </ul>
+        </div>
+
+        <!-- Template 6: Impact Measurement -->
+        <div class="template page-break">
+            <h3>Template 6: Impact Measurement & Evaluation</h3>
+
+            <div class="field">
+                <label>Success Metrics (How will you measure success?):</label>
+                <textarea placeholder="e.g., Number of participants, amount of waste collected, money raised, survey results"></textarea>
+            </div>
+
+            <h4 style="margin-top: 1.5rem;">Quantitative Goals</h4>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Metric</th>
+                        <th>Target</th>
+                        <th>Actual Result</th>
+                        <th>% Achieved</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><input type="text" placeholder="e.g., Volunteers recruited"></td>
+                        <td><input type="text" placeholder="50"></td>
+                        <td><input type="text"></td>
+                        <td><input type="text"></td>
+                    </tr>
+                    <tr>
+                        <td><input type="text" placeholder="e.g., People reached"></td>
+                        <td><input type="text"></td>
+                        <td><input type="text"></td>
+                        <td><input type="text"></td>
+                    </tr>
+                    <tr>
+                        <td><input type="text" placeholder="e.g., Items collected/distributed"></td>
+                        <td><input type="text"></td>
+                        <td><input type="text"></td>
+                        <td><input type="text"></td>
+                    </tr>
+                    <tr>
+                        <td><input type="text" placeholder="e.g., Funds raised"></td>
+                        <td><input type="text"></td>
+                        <td><input type="text"></td>
+                        <td><input type="text"></td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <h4 style="margin-top: 2rem;">Qualitative Goals (Stories & Testimonials)</h4>
+            <div class="field">
+                <label>What changes did you observe?</label>
+                <textarea placeholder="Describe changes in attitudes, behaviors, community, etc."></textarea>
+            </div>
+
+            <div class="field">
+                <label>Most Memorable Success Story:</label>
+                <textarea placeholder="Share one powerful story about your project's impact"></textarea>
+            </div>
+
+            <div class="field">
+                <label>Challenges Faced:</label>
+                <textarea placeholder="What obstacles did you encounter?"></textarea>
+            </div>
+
+            <div class="field">
+                <label>Lessons Learned:</label>
+                <textarea placeholder="What would you do differently next time?"></textarea>
+            </div>
+
+            <div class="field">
+                <label>Next Steps:</label>
+                <textarea placeholder="Will you continue this project? Scale it up? Start something new?"></textarea>
+            </div>
+        </div>
+
+        <!-- Template 7: Weekly Progress Tracker -->
+        <div class="template page-break">
+            <h3>Template 7: Weekly Progress Tracker</h3>
+
+            <div class="field">
+                <label>Week of:</label>
+                <input type="text" placeholder="Date range">
+            </div>
+
+            <h4>This Week's Priorities:</h4>
+            <ul class="checklist">
+                <li>_____________________________________________</li>
+                <li>_____________________________________________</li>
+                <li>_____________________________________________</li>
+                <li>_____________________________________________</li>
+                <li>_____________________________________________</li>
+            </ul>
+
+            <div class="field">
+                <label>Accomplishments:</label>
+                <textarea placeholder="What did you complete this week?"></textarea>
+            </div>
+
+            <div class="field">
+                <label>Challenges:</label>
+                <textarea placeholder="What obstacles did you face?"></textarea>
+            </div>
+
+            <div class="field">
+                <label>Team Updates:</label>
+                <textarea placeholder="Any changes in team, roles, or dynamics?"></textarea>
+            </div>
+
+            <div class="field">
+                <label>Budget Status:</label>
+                <input type="text" placeholder="Amount spent vs. remaining">
+            </div>
+
+            <div class="field">
+                <label>Next Week's Goals:</label>
+                <textarea placeholder="What will you focus on next week?"></textarea>
+            </div>
+
+            <div class="field">
+                <label>Support Needed:</label>
+                <textarea placeholder="What help do you need from others?"></textarea>
+            </div>
+        </div>
+
+        <div class="actions no-print">
+            <h3>Start Planning Your Project Today!</h3>
+            <p>Use these templates to turn your idea into reality</p>
+            <a href="../join.html" class="btn">Submit Your Project</a>
+            <a href="../learn.html" class="btn btn-outline">More Learning Resources</a>
+        </div>
+
+        <div class="footer">
+            <p><strong>🌟 Voices of Tomorrow</strong></p>
+            <p>Empowering youth worldwide to create positive change</p>
+            <p style="margin-top: 1rem; font-size: 0.9rem;">© 2025 Voices of Tomorrow. Free to use and share for educational purposes.</p>
+        </div>
+    </div>
+</body>
+</html>

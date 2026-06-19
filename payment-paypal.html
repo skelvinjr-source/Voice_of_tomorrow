@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PayPal Payment - Voices of Tomorrow</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="payment-config.js"></script>
+    <style>
+        .payment-container {
+            min-height: 100vh;
+            background: linear-gradient(135deg, #0070BA 0%, #003087 100%);
+            padding: 4rem 2rem;
+        }
+
+        .payment-box {
+            background: white;
+            max-width: 600px;
+            margin: 0 auto;
+            border-radius: 20px;
+            padding: 3rem;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.3);
+            text-align: center;
+        }
+
+        .paypal-logo {
+            font-size: 4rem;
+            margin-bottom: 1rem;
+        }
+
+        .payment-box h1 {
+            color: #0070BA;
+            margin-bottom: 0.5rem;
+        }
+
+        .order-details {
+            background: #F3F4F6;
+            padding: 1.5rem;
+            border-radius: 12px;
+            margin: 2rem 0;
+            text-align: left;
+        }
+
+        .order-row {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 0.75rem;
+        }
+
+        .order-total {
+            border-top: 2px solid #D1D5DB;
+            padding-top: 1rem;
+            margin-top: 1rem;
+            font-weight: bold;
+            font-size: 1.25rem;
+        }
+
+        .paypal-button-container {
+            margin: 2rem 0;
+        }
+
+        .manual-paypal-btn {
+            background: #0070BA;
+            color: white;
+            padding: 1rem 2rem;
+            border: none;
+            border-radius: 30px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            width: 100%;
+            max-width: 400px;
+        }
+
+        .manual-paypal-btn:hover {
+            background: #003087;
+            transform: scale(1.02);
+        }
+
+        .payment-info {
+            background: #FEF3C7;
+            padding: 1rem;
+            border-radius: 8px;
+            margin: 2rem 0;
+            font-size: 0.9rem;
+        }
+
+        .back-link {
+            margin-top: 2rem;
+        }
+
+        .back-link a {
+            color: #0070BA;
+            text-decoration: none;
+            font-weight: 600;
+        }
+    </style>
+</head>
+<body>
+    <div class="payment-container">
+        <div class="payment-box">
+            <div class="paypal-logo">💳</div>
+            <h1>Pay with PayPal</h1>
+            <p style="color: #6B7280;">Secure payment via PayPal</p>
+
+            <!-- Order Details -->
+            <div class="order-details">
+                <h3 style="margin-bottom: 1rem; color: var(--royal-blue);">Order Summary</h3>
+                <div class="order-row">
+                    <span id="itemName">Loading...</span>
+                    <span id="itemAmount">$0.00</span>
+                </div>
+                <div class="order-row" id="feeRow" style="color: #6B7280; font-size: 0.9rem;">
+                    <span>PayPal fee (3.5% + $0.49)</span>
+                    <span id="paypalFee">$0.00</span>
+                </div>
+                <div class="order-row order-total">
+                    <span>You Pay</span>
+                    <span id="totalAmount">$0.00</span>
+                </div>
+            </div>
+
+            <!-- PayPal Button -->
+            <div class="paypal-button-container">
+                <form action="https://www.paypal.com/cgi-bin/webscr" method="post" target="_blank" id="paypalForm">
+                    <input type="hidden" name="cmd" value="_xclick">
+                    <input type="hidden" name="business" id="paypalEmail" value="">
+                    <input type="hidden" name="item_name" id="paypalItemName" value="">
+                    <input type="hidden" name="amount" id="paypalAmount" value="">
+                    <input type="hidden" name="currency_code" id="paypalCurrency" value="USD">
+                    <input type="hidden" name="return" value="">
+                    <input type="hidden" name="cancel_return" value="">
+                    <input type="hidden" name="notify_url" value="">
+
+                    <button type="submit" class="manual-paypal-btn">
+                        🚀 Continue to PayPal
+                    </button>
+                </form>
+            </div>
+
+            <div class="payment-info">
+                <strong>📌 Note:</strong> You'll be redirected to PayPal to complete your payment securely. After payment, please return to this site to confirm your order.
+            </div>
+
+            <p style="color: #6B7280; font-size: 0.9rem; margin: 1.5rem 0;">
+                Or send payment directly to: <strong id="directPaypalEmail"></strong>
+            </p>
+
+            <div class="back-link">
+                <a href="payment-options.html">← Choose different payment method</a>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            loadOrderData();
+            setupPayPalForm();
+        });
+
+        function loadOrderData() {
+            const serviceName = sessionStorage.getItem('paymentServiceName') || 'Service';
+            const amount = parseFloat(sessionStorage.getItem('paymentAmount')) || 0;
+
+            // Calculate PayPal fee
+            const fee = (amount * 0.035) + 0.49;
+            const total = amount + fee;
+
+            // Update UI
+            document.getElementById('itemName').textContent = serviceName;
+            document.getElementById('itemAmount').textContent = '$' + amount.toFixed(2);
+            document.getElementById('paypalFee').textContent = '$' + fee.toFixed(2);
+            document.getElementById('totalAmount').textContent = '$' + total.toFixed(2);
+
+            // Store for form
+            window.orderData = { serviceName, amount, total };
+        }
+
+        function setupPayPalForm() {
+            const config = window.PaymentConfig.paypal;
+
+            // Fill form fields
+            document.getElementById('paypalEmail').value = config.email;
+            document.getElementById('paypalItemName').value = window.orderData.serviceName;
+            document.getElementById('paypalAmount').value = window.orderData.amount.toFixed(2);
+            document.getElementById('paypalCurrency').value = config.currency;
+
+            // Set return URLs
+            const returnUrl = window.location.origin + '/payment-success.html';
+            const cancelUrl = window.location.origin + '/payment-options.html';
+
+            document.querySelector('input[name="return"]').value = returnUrl;
+            document.querySelector('input[name="cancel_return"]').value = cancelUrl;
+
+            // Show direct email
+            document.getElementById('directPaypalEmail').textContent = config.email;
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,472 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Inspiration Wall - Voices of Tomorrow</title>
+    <link rel="stylesheet" href="styles.css">
+    <!-- Supabase JS Client -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="supabase-config.js"></script>
+    <script src="script.js" defer></script>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav>
+        <div class="container">
+            <a href="index.html" class="logo">
+                🌟 Voices <span>of Tomorrow</span>
+            </a>
+            <button class="mobile-menu-toggle" id="mobileMenuToggle" aria-label="Toggle menu">
+                ☰
+            </button>
+            <ul id="mobileMenu">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="inspiration.html" class="active">Inspiration Wall</a></li>
+                <li><a href="learn.html">Learn & Grow</a></li>
+                <li><a href="map.html">Global Voices</a></li>
+                <li><a href="join.html">Join Us</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <h1>Inspiration <span class="gold-text">Wall</span></h1>
+            <p>Get inspired by powerful quotes, incredible success stories, and the amazing journeys of young changemakers from around the world.</p>
+        </div>
+    </section>
+
+    <!-- Motivational Quotes Section -->
+    <section class="fade-in-section">
+        <div class="container">
+            <h2 class="section-title">Words That Inspire</h2>
+            <p class="section-subtitle">
+                Powerful quotes from young leaders and visionaries who are changing the world
+            </p>
+
+            <div class="gallery-grid">
+                <div class="gallery-item">
+                    <div class="gallery-item-image">💪</div>
+                    <div class="gallery-item-content">
+                        <h3>"Dream Big, Start Small, Act Now"</h3>
+                        <p><strong>- Sarah Chen, 16</strong><br>
+                        "Every big change starts with a single small action. Don't wait for the perfect moment—start where you are with what you have. Your impact begins today."</p>
+                    </div>
+                </div>
+
+                <div class="gallery-item">
+                    <div class="gallery-item-image">🌱</div>
+                    <div class="gallery-item-content">
+                        <h3>"Your Voice Has Power"</h3>
+                        <p><strong>- Marcus Johnson, 17</strong><br>
+                        "Never underestimate the power of your voice. When you speak up for what you believe in, you inspire others to do the same. Together, our voices become unstoppable."</p>
+                    </div>
+                </div>
+
+                <div class="gallery-item">
+                    <div class="gallery-item-image">✨</div>
+                    <div class="gallery-item-content">
+                        <h3>"Be the Change You Wish to See"</h3>
+                        <p><strong>- Priya Sharma, 15</strong><br>
+                        "We can't wait for adults to solve our problems. We are the generation that will create the future we want to live in. Let's start now."</p>
+                    </div>
+                </div>
+
+                <div class="gallery-item">
+                    <div class="gallery-item-image">🎯</div>
+                    <div class="gallery-item-content">
+                        <h3>"Failure is Just a Stepping Stone"</h3>
+                        <p><strong>- Diego Rodriguez, 18</strong><br>
+                        "I failed seven times before my project succeeded. Each failure taught me something valuable. Don't fear failure—embrace it as part of your journey."</p>
+                    </div>
+                </div>
+
+                <div class="gallery-item">
+                    <div class="gallery-item-image">🌈</div>
+                    <div class="gallery-item-content">
+                        <h3>"Diversity is Our Strength"</h3>
+                        <p><strong>- Amara Okafor, 16</strong><br>
+                        "Our different backgrounds, cultures, and perspectives make us stronger. When we work together, respecting our differences, we can achieve anything."</p>
+                    </div>
+                </div>
+
+                <div class="gallery-item">
+                    <div class="gallery-item-image">🚀</div>
+                    <div class="gallery-item-content">
+                        <h3>"Age is Just a Number"</h3>
+                        <p><strong>- Emma Williams, 14</strong><br>
+                        "Being young doesn't mean we can't make a difference. Our fresh perspectives and fearless creativity are exactly what the world needs right now."</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Success Stories Section -->
+    <section class="bg-light fade-in-section">
+        <div class="container">
+            <h2 class="section-title">Success Stories</h2>
+            <p class="section-subtitle">
+                Real stories from real young people making extraordinary impact
+            </p>
+
+            <!-- Search and Filter -->
+            <div style="max-width: 600px; margin: 0 auto 2rem;">
+                <input type="text" id="searchStories" placeholder="🔍 Search by keyword, country, or category..." style="width: 100%; padding: 1rem; border: 2px solid #E5E7EB; border-radius: 10px; font-size: 1rem;">
+                <div style="display: flex; gap: 1rem; margin-top: 1rem; flex-wrap: wrap; justify-content: center;">
+                    <button class="filter-btn active" data-category="all" style="padding: 0.5rem 1rem; border: 2px solid var(--royal-blue); background: var(--royal-blue); color: white; border-radius: 20px; cursor: pointer; font-weight: 600;">All</button>
+                    <button class="filter-btn" data-category="education" style="padding: 0.5rem 1rem; border: 2px solid var(--royal-blue); background: white; color: var(--royal-blue); border-radius: 20px; cursor: pointer; font-weight: 600;">Education</button>
+                    <button class="filter-btn" data-category="environment" style="padding: 0.5rem 1rem; border: 2px solid var(--royal-blue); background: white; color: var(--royal-blue); border-radius: 20px; cursor: pointer; font-weight: 600;">Environment</button>
+                    <button class="filter-btn" data-category="health" style="padding: 0.5rem 1rem; border: 2px solid var(--royal-blue); background: white; color: var(--royal-blue); border-radius: 20px; cursor: pointer; font-weight: 600;">Health</button>
+                    <button class="filter-btn" data-category="technology" style="padding: 0.5rem 1rem; border: 2px solid var(--royal-blue); background: white; color: var(--royal-blue); border-radius: 20px; cursor: pointer; font-weight: 600;">Technology</button>
+                    <button class="filter-btn" data-category="arts" style="padding: 0.5rem 1rem; border: 2px solid var(--royal-blue); background: white; color: var(--royal-blue); border-radius: 20px; cursor: pointer; font-weight: 600;">Arts</button>
+                </div>
+                <p id="resultsCount" style="text-align: center; margin-top: 1rem; color: #6B7280;"></p>
+            </div>
+
+            <div class="card-grid" id="successStoriesGrid">
+                <div class="card">
+                    <div class="card-image">🏆</div>
+                    <h3>From Idea to Impact: Tech for Good</h3>
+                    <p><strong>Rajesh Kumar, India, Age 17</strong></p>
+                    <p>Rajesh developed a mobile app that connects local farmers with buyers, eliminating middlemen and increasing farmers' income by 40%. What started as a school project now serves over 5,000 farmers across three states.</p>
+                    <p class="highlight">"I saw my grandfather struggle with unfair prices. Technology gave me the tools to help."</p>
+                </div>
+
+                <div class="card">
+                    <div class="card-image">🎓</div>
+                    <h3>Education for All: Breaking Barriers</h3>
+                    <p><strong>Fatima Al-Hassan, Jordan, Age 16</strong></p>
+                    <p>Fatima created free online tutoring sessions for refugee children in her community. Her volunteer network of 100+ youth tutors has helped 800 students catch up on missed education and build confidence.</p>
+                    <p class="highlight">"Every child deserves access to education. We're making that happen, one lesson at a time."</p>
+                </div>
+
+                <div class="card">
+                    <div class="card-image">🌊</div>
+                    <h3>Saving Coral Reefs Through Youth Action</h3>
+                    <p><strong>Kai Tanaka, Japan, Age 18</strong></p>
+                    <p>Kai's coral restoration project engages youth in marine conservation. Through underwater planting sessions and awareness campaigns, they've restored 2 acres of coral reef and educated 3,000+ students about ocean health.</p>
+                    <p class="highlight">"The ocean saved me when I learned to dive. Now, I'm returning the favor."</p>
+                </div>
+
+                <div class="card">
+                    <div class="card-image">🎭</div>
+                    <h3>Theater for Social Change</h3>
+                    <p><strong>Isabella Santos, Colombia, Age 17</strong></p>
+                    <p>Isabella uses theater to address social issues in her community. Her youth theater group performs plays about bullying, discrimination, and mental health, sparking important conversations in 50+ schools.</p>
+                    <p class="highlight">"Art has the power to touch hearts and change minds in ways that words alone cannot."</p>
+                </div>
+
+                <div class="card">
+                    <div class="card-image">🍃</div>
+                    <h3>Urban Gardens, Thriving Communities</h3>
+                    <p><strong>Tyrone Washington, USA, Age 16</strong></p>
+                    <p>Tyrone transformed vacant lots in his neighborhood into community gardens. These green spaces now provide fresh produce to 200 families, create gathering spaces, and teach youth about sustainable agriculture.</p>
+                    <p class="highlight">"We turned concrete jungles into places of life, hope, and connection."</p>
+                </div>
+
+                <div class="card">
+                    <div class="card-image">📱</div>
+                    <h3>Mental Health Support at Your Fingertips</h3>
+                    <p><strong>Sophie Martin, Australia, Age 18</strong></p>
+                    <p>After losing a friend to suicide, Sophie created a mental health resource platform specifically for teens. The website connects young people with peer support groups, crisis hotlines, and mental health resources—all tailored for youth.</p>
+                    <p class="highlight">"If my platform helps even one person feel less alone, it's worth everything."</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Photo Gallery Section -->
+    <section class="fade-in-section">
+        <div class="container">
+            <h2 class="section-title">Moments That Matter</h2>
+            <p class="section-subtitle">
+                Capturing the energy, passion, and joy of youth-led initiatives worldwide
+            </p>
+
+            <div class="gallery-grid">
+                <div class="gallery-item">
+                    <div class="gallery-item-image">📸</div>
+                    <div class="gallery-item-content">
+                        <h3>Youth Summit 2024</h3>
+                        <p>500+ young leaders gathered in Kenya to share ideas and build partnerships for sustainable development.</p>
+                    </div>
+                </div>
+
+                <div class="gallery-item">
+                    <div class="gallery-item-image">🎉</div>
+                    <div class="gallery-item-content">
+                        <h3>Community Celebration</h3>
+                        <p>Youth volunteers celebrating after completing a major community cleanup project in Manila, Philippines.</p>
+                    </div>
+                </div>
+
+                <div class="gallery-item">
+                    <div class="gallery-item-image">🌻</div>
+                    <div class="gallery-item-content">
+                        <h3>Garden of Hope</h3>
+                        <p>Young people tending to their community garden project that provides fresh vegetables to local families.</p>
+                    </div>
+                </div>
+
+                <div class="gallery-item">
+                    <div class="gallery-item-image">🎨</div>
+                    <div class="gallery-item-content">
+                        <h3>Art Workshop</h3>
+                        <p>Teens teaching art to younger children in a refugee camp, bringing color and joy through creativity.</p>
+                    </div>
+                </div>
+
+                <div class="gallery-item">
+                    <div class="gallery-item-image">🤝</div>
+                    <div class="gallery-item-content">
+                        <h3>Building Together</h3>
+                        <p>International youth team collaborating on a housing project for families in need in Guatemala.</p>
+                    </div>
+                </div>
+
+                <div class="gallery-item">
+                    <div class="gallery-item-image">💻</div>
+                    <div class="gallery-item-content">
+                        <h3>Coding Camp</h3>
+                        <p>Girls learning coding skills at a free technology workshop designed to close the digital gender gap.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Call to Action -->
+    <section class="stats">
+        <div class="container text-center">
+            <h2 style="font-size: 2.5rem; margin-bottom: 1rem;">Inspired to Take Action?</h2>
+            <p style="font-size: 1.2rem; margin-bottom: 2rem;">Your story could be the next one that inspires thousands of young people</p>
+            <a href="join.html" class="btn">Share Your Story</a>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>Voices of Tomorrow</h3>
+                <p>Empowering youth worldwide to share their stories, ideas, and create positive change in their communities.</p>
+            </div>
+
+            <div class="footer-section">
+                <h3>Quick Links</h3>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="inspiration.html">Inspiration Wall</a></li>
+                    <li><a href="learn.html">Learn & Grow</a></li>
+                    <li><a href="map.html">Global Voices Map</a></li>
+                    <li><a href="join.html">Join the Movement</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-section">
+                <h3>Connect With Us</h3>
+                <ul>
+                    <li><a href="#">Facebook</a></li>
+                    <li><a href="#">Instagram</a></li>
+                    <li><a href="#">Twitter</a></li>
+                    <li><a href="#">YouTube</a></li>
+                    <li><a href="#">LinkedIn</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-section">
+                <h3>Contact</h3>
+                <ul>
+                    <li>Email: hello@voicesoftomorrow.org</li>
+                    <li>Support: support@voicesoftomorrow.org</li>
+                    <li>Partnership: partners@voicesoftomorrow.org</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <p>&copy; 2025 Voices of Tomorrow. All rights reserved. | Empowering youth to change the world, one story at a time.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Global variables for search/filter
+        let allContent = [];
+        let currentCategory = 'all';
+        let currentSearch = '';
+
+        // Load Success Stories from Database
+        document.addEventListener('DOMContentLoaded', async function() {
+            const grid = document.getElementById('successStoriesGrid');
+
+            if (!grid) return;
+
+            try {
+                console.log('🔵 Loading success stories from database...');
+
+                // Load featured stories
+                const { data: stories, error: storiesError } = await supabaseClient
+                    .from('featured_stories')
+                    .select('*')
+                    .eq('is_featured', true)
+                    .order('display_order', { ascending: true });
+
+                // Load approved projects
+                const { data: projects, error: projectsError } = await supabaseClient
+                    .from('projects')
+                    .select('*')
+                    .eq('status', 'approved')
+                    .order('created_at', { ascending: false })
+                    .limit(10);
+
+                if (storiesError) throw storiesError;
+                if (projectsError) throw projectsError;
+
+                console.log('✅ Loaded', stories.length, 'stories and', projects.length, 'projects');
+
+                // Combine stories and projects
+                const allContent = [];
+
+                // Add featured stories
+                stories.forEach(story => {
+                    allContent.push({
+                        type: 'story',
+                        icon: story.icon || '⭐',
+                        title: story.title,
+                        name: story.person_name,
+                        age: story.person_age,
+                        country: story.country,
+                        content: story.story,
+                        category: story.category
+                    });
+                });
+
+                // Add approved projects
+                projects.forEach(project => {
+                    const categoryIcons = {
+                        'education': '🎓',
+                        'environment': '🌱',
+                        'health': '❤️',
+                        'technology': '💻',
+                        'arts': '🎨',
+                        'social-justice': '⚖️',
+                        'poverty': '🤝',
+                        'mental-health': '🧠',
+                        'community': '🏘️'
+                    };
+
+                    allContent.push({
+                        type: 'project',
+                        icon: categoryIcons[project.category] || '🚀',
+                        title: project.project_name,
+                        content: project.description,
+                        category: project.category,
+                        email: project.submitter_email,
+                        impact: project.impact_description,
+                        website: project.website
+                    });
+                });
+
+                if (allContent.length === 0) {
+                    grid.innerHTML = '<div class="card" style="grid-column: 1/-1; text-align: center; padding: 3rem;"><p style="color: #9CA3AF;">No success stories available yet. Be the first to share your project!</p></div>';
+                    return;
+                }
+
+                // Initial render
+                renderStories();
+
+                // Setup search
+                document.getElementById('searchStories').addEventListener('input', function(e) {
+                    currentSearch = e.target.value.toLowerCase();
+                    renderStories();
+                });
+
+                // Setup category filters
+                document.querySelectorAll('.filter-btn').forEach(btn => {
+                    btn.addEventListener('click', function() {
+                        document.querySelectorAll('.filter-btn').forEach(b => {
+                            b.classList.remove('active');
+                            b.style.background = 'white';
+                            b.style.color = 'var(--royal-blue)';
+                        });
+                        this.classList.add('active');
+                        this.style.background = 'var(--royal-blue)';
+                        this.style.color = 'white';
+                        currentCategory = this.dataset.category;
+                        renderStories();
+                    });
+                });
+
+                console.log('✅ Success stories loaded and displayed');
+
+            } catch (error) {
+                console.error('❌ Error loading success stories:', error);
+                grid.innerHTML = '<div class="card" style="grid-column: 1/-1; text-align: center; padding: 3rem;"><p style="color: #EF4444;">Error loading stories. Please refresh the page.</p></div>';
+            }
+        });
+
+        // Render stories with filters
+        function renderStories() {
+            const grid = document.getElementById('successStoriesGrid');
+            const resultsCount = document.getElementById('resultsCount');
+
+            // Filter content
+            let filtered = allContent.filter(item => {
+                // Category filter
+                if (currentCategory !== 'all' && item.category !== currentCategory) {
+                    return false;
+                }
+
+                // Search filter
+                if (currentSearch) {
+                    const searchText = `${item.title} ${item.content} ${item.category} ${item.country || ''} ${item.name || ''}`.toLowerCase();
+                    if (!searchText.includes(currentSearch)) {
+                        return false;
+                    }
+                }
+
+                return true;
+            });
+
+            // Update results count
+            resultsCount.textContent = `Showing ${filtered.length} of ${allContent.length} stories`;
+
+            if (filtered.length === 0) {
+                grid.innerHTML = '<div class="card" style="grid-column: 1/-1; text-align: center; padding: 3rem;"><p style="color: #9CA3AF;">No stories match your search. Try different keywords or filters.</p></div>';
+                return;
+            }
+
+            // Render filtered content
+            grid.innerHTML = filtered.map(item => {
+                    if (item.type === 'story') {
+                        return `
+                            <div class="card">
+                                <div class="card-image">${item.icon}</div>
+                                <h3>${item.title}</h3>
+                                <p><strong>${item.name}${item.age ? `, Age ${item.age}` : ''} - ${item.country}</strong></p>
+                                <p>${item.content}</p>
+                                ${item.category ? `<p style="margin-top: 1rem; color: var(--royal-blue); font-weight: 600;">📁 ${item.category}</p>` : ''}
+                            </div>
+                        `;
+                    } else {
+                        return `
+                            <div class="card">
+                                <div class="card-image">${item.icon}</div>
+                                <h3>${item.title}</h3>
+                                <p>${item.content}</p>
+                                ${item.impact ? `<p class="highlight">${item.impact}</p>` : ''}
+                                <div style="margin-top: 1rem; display: flex; gap: 0.5rem; flex-wrap: wrap; align-items: center;">
+                                    <span style="color: var(--royal-blue); font-weight: 600;">📁 ${item.category}</span>
+                                    ${item.website ? `<a href="${item.website}" target="_blank" rel="noopener" style="color: var(--gold); font-weight: 600;">🔗 Visit</a>` : ''}
+                                </div>
+                            </div>
+                        `;
+                    }
+                }).join('');
+        }
+    </script>
+</body>
+</html>

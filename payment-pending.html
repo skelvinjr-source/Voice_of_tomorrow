@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Payment Pending - Voices of Tomorrow</title>
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        .pending-container {
+            min-height: 100vh;
+            background: linear-gradient(135deg, var(--royal-blue) 0%, var(--gold) 100%);
+            padding: 4rem 2rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .pending-box {
+            background: white;
+            max-width: 600px;
+            margin: 0 auto;
+            border-radius: 20px;
+            padding: 3rem;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.3);
+            text-align: center;
+        }
+
+        .pending-icon {
+            font-size: 5rem;
+            margin-bottom: 1.5rem;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+        }
+
+        .pending-box h1 {
+            color: var(--royal-blue);
+            margin-bottom: 1rem;
+        }
+
+        .status-box {
+            background: #FEF3C7;
+            padding: 1.5rem;
+            border-radius: 12px;
+            margin: 2rem 0;
+            border-left: 4px solid var(--gold);
+        }
+
+        .next-steps {
+            background: #F3F4F6;
+            padding: 2rem;
+            border-radius: 12px;
+            text-align: left;
+            margin: 2rem 0;
+        }
+
+        .next-steps h3 {
+            color: var(--royal-blue);
+            margin-bottom: 1rem;
+        }
+
+        .next-steps ol {
+            margin-left: 1.5rem;
+        }
+
+        .next-steps li {
+            margin-bottom: 0.75rem;
+            color: #374151;
+        }
+
+        .contact-box {
+            background: #DBEAFE;
+            padding: 1.5rem;
+            border-radius: 12px;
+            margin: 2rem 0;
+        }
+
+        .btn-primary {
+            background: var(--royal-blue);
+            color: white;
+            padding: 1rem 2rem;
+            border: none;
+            border-radius: 8px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            text-decoration: none;
+            display: inline-block;
+            margin-top: 1rem;
+        }
+
+        .btn-primary:hover {
+            background: #1565C0;
+        }
+
+        .reference-number {
+            background: white;
+            padding: 1rem;
+            border: 2px dashed var(--royal-blue);
+            border-radius: 8px;
+            font-family: monospace;
+            font-size: 1.2rem;
+            font-weight: bold;
+            color: var(--royal-blue);
+            margin: 1rem 0;
+        }
+    </style>
+</head>
+<body>
+    <div class="pending-container">
+        <div class="pending-box">
+            <div class="pending-icon">⏳</div>
+            <h1>Payment Pending Confirmation</h1>
+            <p style="color: #6B7280; font-size: 1.1rem;">Thank you! We're processing your payment.</p>
+
+            <!-- Reference Number -->
+            <div class="reference-number" id="referenceNumber">
+                REF-XXXXXXXX
+            </div>
+
+            <!-- Status -->
+            <div class="status-box">
+                <strong style="color: #92400E; font-size: 1.1rem;">⚠️ Awaiting Payment Verification</strong>
+                <p style="color: #78350F; margin-top: 0.5rem;">
+                    Your payment is being verified. This usually takes 1-2 business days for bank transfers or 30-60 minutes for cryptocurrency.
+                </p>
+            </div>
+
+            <!-- What Happens Next -->
+            <div class="next-steps">
+                <h3>What Happens Next:</h3>
+                <ol>
+                    <li>We'll verify your payment (1-2 business days)</li>
+                    <li>You'll receive a confirmation email once verified</li>
+                    <li>We'll start working on your order immediately</li>
+                    <li>You can check your order status in your dashboard</li>
+                </ol>
+            </div>
+
+            <!-- Order Details -->
+            <div style="background: #F9FAFB; padding: 1.5rem; border-radius: 12px; text-align: left; margin: 2rem 0;">
+                <h4 style="color: var(--royal-blue); margin-bottom: 1rem;">Order Details:</h4>
+                <div style="display: flex; justify-content: space-between; margin-bottom: 0.5rem;">
+                    <span style="color: #6B7280;">Service:</span>
+                    <strong id="serviceName">Loading...</strong>
+                </div>
+                <div style="display: flex; justify-content: space-between; margin-bottom: 0.5rem;">
+                    <span style="color: #6B7280;">Amount:</span>
+                    <strong id="amount">$0.00</strong>
+                </div>
+                <div style="display: flex; justify-content: space-between; margin-bottom: 0.5rem;">
+                    <span style="color: #6B7280;">Payment Method:</span>
+                    <strong id="paymentMethod">Loading...</strong>
+                </div>
+                <div style="display: flex; justify-content: space-between;">
+                    <span style="color: #6B7280;">Date:</span>
+                    <strong id="paymentDate">Loading...</strong>
+                </div>
+            </div>
+
+            <!-- Contact -->
+            <div class="contact-box">
+                <strong style="color: #1E40AF;">Need Help?</strong>
+                <p style="color: #1E3A8A; margin-top: 0.5rem;">
+                    Questions about your payment? Contact us at:<br>
+                    <strong id="supportEmail">payments@voicesoftomorrow.org</strong>
+                </p>
+            </div>
+
+            <!-- Actions -->
+            <div>
+                <a href="index.html" class="btn-primary">Return to Homepage</a>
+                <p style="margin-top: 1rem; color: #6B7280;">
+                    <a href="member-dashboard.html" style="color: var(--royal-blue); text-decoration: none; font-weight: 600;">
+                        Or go to your dashboard →
+                    </a>
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            loadPaymentDetails();
+        });
+
+        function loadPaymentDetails() {
+            // Get payment details from sessionStorage
+            const serviceName = sessionStorage.getItem('paymentServiceName') || 'Service';
+            const amount = sessionStorage.getItem('paymentAmount') || '0';
+            const paymentMethod = sessionStorage.getItem('paymentMethod') || 'Unknown';
+            const reference = sessionStorage.getItem('paymentReference') || 'VOT-' + Date.now();
+
+            // Update UI
+            document.getElementById('serviceName').textContent = serviceName;
+            document.getElementById('amount').textContent = '$' + parseFloat(amount).toFixed(2);
+            document.getElementById('referenceNumber').textContent = reference;
+            document.getElementById('paymentDate').textContent = new Date().toLocaleDateString();
+
+            // Format payment method
+            let methodText = paymentMethod.replace('_', ' ').split(' ').map(word =>
+                word.charAt(0).toUpperCase() + word.slice(1)
+            ).join(' ');
+            document.getElementById('paymentMethod').textContent = methodText;
+
+            // Load support email from config
+            if (window.PaymentConfig) {
+                document.getElementById('supportEmail').textContent = window.PaymentConfig.support.email;
+            }
+        }
+    </script>
+</body>
+</html>

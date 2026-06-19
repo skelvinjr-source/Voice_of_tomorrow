@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Choose Payment Method - Voices of Tomorrow</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="supabase-config.js"></script>
+    <script src="payment-config.js"></script>
+    <style>
+        .payment-container {
+            min-height: 100vh;
+            background: linear-gradient(135deg, var(--royal-blue) 0%, var(--gold) 100%);
+            padding: 4rem 2rem;
+        }
+
+        .payment-box {
+            background: white;
+            max-width: 800px;
+            margin: 0 auto;
+            border-radius: 20px;
+            padding: 3rem;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.3);
+        }
+
+        .payment-header {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+
+        .payment-header h1 {
+            color: var(--royal-blue);
+            font-size: 2rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .order-summary {
+            background: #F3F4F6;
+            padding: 1.5rem;
+            border-radius: 12px;
+            margin-bottom: 2rem;
+        }
+
+        .order-item {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 0.75rem;
+        }
+
+        .order-total {
+            border-top: 2px solid #D1D5DB;
+            padding-top: 1rem;
+            margin-top: 1rem;
+            font-weight: bold;
+            font-size: 1.25rem;
+        }
+
+        .payment-methods {
+            display: grid;
+            gap: 1.5rem;
+        }
+
+        .payment-method {
+            border: 2px solid #E5E7EB;
+            border-radius: 12px;
+            padding: 1.5rem;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+        }
+
+        .payment-method:hover {
+            border-color: var(--royal-blue);
+            background: #F9FAFB;
+            transform: translateY(-2px);
+        }
+
+        .payment-method.disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        .payment-icon {
+            font-size: 3rem;
+            min-width: 80px;
+            text-align: center;
+        }
+
+        .payment-info {
+            flex: 1;
+        }
+
+        .payment-info h3 {
+            color: var(--royal-blue);
+            margin-bottom: 0.25rem;
+        }
+
+        .payment-info p {
+            color: #6B7280;
+            font-size: 0.9rem;
+            margin: 0.25rem 0;
+        }
+
+        .payment-fee {
+            font-weight: 600;
+            color: var(--gold);
+        }
+
+        .recommended-badge {
+            background: var(--gold);
+            color: white;
+            padding: 0.25rem 0.75rem;
+            border-radius: 12px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            margin-left: 0.5rem;
+        }
+
+        .back-btn {
+            text-align: center;
+            margin-top: 2rem;
+        }
+
+        .back-btn a {
+            color: var(--royal-blue);
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        .back-btn a:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+    <div class="payment-container">
+        <div class="payment-box">
+            <div class="payment-header">
+                <h1>Choose Payment Method</h1>
+                <p>Select your preferred way to pay</p>
+            </div>
+
+            <!-- Order Summary -->
+            <div class="order-summary">
+                <h3 style="margin-bottom: 1rem; color: var(--royal-blue);">Order Summary</h3>
+                <div class="order-item">
+                    <span id="itemName">Loading...</span>
+                    <span id="itemAmount">$0.00</span>
+                </div>
+                <div class="order-item order-total">
+                    <span>Total</span>
+                    <span id="totalAmount">$0.00</span>
+                </div>
+            </div>
+
+            <!-- Payment Methods -->
+            <div class="payment-methods" id="paymentMethods">
+                <!-- Loaded dynamically -->
+            </div>
+
+            <div class="back-btn">
+                <a href="javascript:history.back()">← Back to previous page</a>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let orderData = {};
+
+        document.addEventListener('DOMContentLoaded', function() {
+            loadOrderData();
+            loadPaymentMethods();
+        });
+
+        function loadOrderData() {
+            // Get order data from sessionStorage
+            const serviceName = sessionStorage.getItem('paymentServiceName') || 'Service';
+            const amount = parseFloat(sessionStorage.getItem('paymentAmount')) || 0;
+            const serviceType = sessionStorage.getItem('paymentServiceType') || 'service';
+
+            orderData = {
+                serviceName,
+                amount,
+                serviceType
+            };
+
+            // Update UI
+            document.getElementById('itemName').textContent = serviceName;
+            document.getElementById('itemAmount').textContent = '$' + amount.toFixed(2);
+            document.getElementById('totalAmount').textContent = '$' + amount.toFixed(2);
+        }
+
+        function loadPaymentMethods() {
+            const container = document.getElementById('paymentMethods');
+            const config = window.PaymentConfig;
+            let methods = [];
+
+            // PayPal
+            if (config.paypal.enabled) {
+                methods.push({
+                    id: 'paypal',
+                    icon: '💳',
+                    name: 'PayPal',
+                    description: 'Pay securely with PayPal or credit card',
+                    fee: '3.5% + $0.49 fee',
+                    recommended: true,
+                    enabled: true
+                });
+            }
+
+            // Bank Transfer
+            if (config.bankTransfer.enabled) {
+                methods.push({
+                    id: 'bank',
+                    icon: '🏦',
+                    name: 'Bank Transfer',
+                    description: 'Direct bank transfer - No fees!',
+                    fee: 'No fees',
+                    recommended: false,
+                    enabled: true
+                });
+            }
+
+            // Cryptocurrency
+            if (config.crypto.enabled) {
+                methods.push({
+                    id: 'crypto',
+                    icon: '₿',
+                    name: 'Cryptocurrency',
+                    description: 'Pay with Bitcoin, Ethereum, or USDT',
+                    fee: '<1% network fee',
+                    recommended: false,
+                    enabled: true
+                });
+            }
+
+            // Paystack (Africa)
+            if (config.paystack.enabled) {
+                methods.push({
+                    id: 'paystack',
+                    icon: '🌍',
+                    name: 'Paystack',
+                    description: 'Card, Bank Transfer, Mobile Money',
+                    fee: '1.5% + ₦100 fee',
+                    recommended: false,
+                    enabled: true
+                });
+            }
+
+            // Stripe
+            if (config.stripe.enabled) {
+                methods.push({
+                    id: 'stripe',
+                    icon: '💎',
+                    name: 'Credit/Debit Card',
+                    description: 'Pay with any credit or debit card',
+                    fee: '2.9% + $0.30 fee',
+                    recommended: false,
+                    enabled: true
+                });
+            }
+
+            // Render payment methods
+            container.innerHTML = methods.map(method => `
+                <div class="payment-method ${method.enabled ? '' : 'disabled'}"
+                     onclick="${method.enabled ? `selectPaymentMethod('${method.id}')` : ''}">
+                    <div class="payment-icon">${method.icon}</div>
+                    <div class="payment-info">
+                        <h3>
+                            ${method.name}
+                            ${method.recommended ? '<span class="recommended-badge">Recommended</span>' : ''}
+                        </h3>
+                        <p>${method.description}</p>
+                        <p class="payment-fee">${method.fee}</p>
+                    </div>
+                </div>
+            `).join('');
+
+            if (methods.length === 0) {
+                container.innerHTML = `
+                    <div style="text-align: center; padding: 2rem; color: #9CA3AF;">
+                        <p>No payment methods configured yet.</p>
+                        <p style="margin-top: 0.5rem;">Please contact support at ${config.support.email}</p>
+                    </div>
+                `;
+            }
+        }
+
+        function selectPaymentMethod(methodId) {
+            // Store selected method
+            sessionStorage.setItem('paymentMethod', methodId);
+
+            // Redirect based on method
+            switch(methodId) {
+                case 'paypal':
+                    window.location.href = 'payment-paypal.html';
+                    break;
+                case 'bank':
+                    window.location.href = 'payment-bank.html';
+                    break;
+                case 'crypto':
+                    window.location.href = 'payment-crypto.html';
+                    break;
+                case 'paystack':
+                    window.location.href = 'payment-paystack.html';
+                    break;
+                case 'stripe':
+                    window.location.href = 'payment-stripe.html';
+                    break;
+                default:
+                    alert('Payment method not available yet.');
+            }
+        }
+    </script>
+</body>
+</html>

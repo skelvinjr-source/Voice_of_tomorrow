@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Global Voices Map - Voices of Tomorrow</title>
+    <link rel="stylesheet" href="styles.css">
+    <!-- Supabase JS Client -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="supabase-config.js"></script>
+    <script src="script.js" defer></script>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav>
+        <div class="container">
+            <a href="index.html" class="logo">
+                🌟 Voices <span>of Tomorrow</span>
+            </a>
+            <button class="mobile-menu-toggle" id="mobileMenuToggle" aria-label="Toggle menu">
+                ☰
+            </button>
+            <ul id="mobileMenu">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="inspiration.html">Inspiration Wall</a></li>
+                <li><a href="learn.html">Learn & Grow</a></li>
+                <li><a href="map.html" class="active">Global Voices</a></li>
+                <li><a href="join.html">Join Us</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <h1>Global <span class="gold-text">Voices</span> Map</h1>
+            <p>Discover inspiring stories from young changemakers in every corner of the world. Our movement spans continents, cultures, and causes—united by a shared vision of a better tomorrow.</p>
+        </div>
+    </section>
+
+    <!-- Map Section -->
+    <section class="fade-in-section">
+        <div class="container">
+            <h2 class="section-title">Youth-Led Change Worldwide</h2>
+            <p class="section-subtitle">
+                Explore projects and initiatives from over 120 countries around the globe
+            </p>
+
+            <div class="interactive-world-map">
+                <h3 style="color: var(--royal-blue); margin-bottom: 1rem; text-align: center;">Interactive World Map</h3>
+                <p style="color: #6B7280; max-width: 600px; margin: 0 auto 2rem; text-align: center;">
+                    Click on any region to explore stories from young changemakers. Each region showcases youth-led projects making a real difference.
+                </p>
+
+                <div class="world-map">
+                    <div class="map-region north-america" data-region="americas" title="Click to see stories from the Americas">
+                        <div class="region-icon">🌎</div>
+                        <div class="region-name">Americas</div>
+                        <div class="region-count">3 Stories</div>
+                    </div>
+
+                    <div class="map-region europe" data-region="europe" title="Click to see stories from Europe">
+                        <div class="region-icon">🇪🇺</div>
+                        <div class="region-name">Europe</div>
+                        <div class="region-count">3 Stories</div>
+                    </div>
+
+                    <div class="map-region africa" data-region="africa" title="Click to see stories from Africa">
+                        <div class="region-icon">🌍</div>
+                        <div class="region-name">Africa</div>
+                        <div class="region-count">3 Stories</div>
+                    </div>
+
+                    <div class="map-region asia" data-region="asia" title="Click to see stories from Asia">
+                        <div class="region-icon">🌏</div>
+                        <div class="region-name">Asia</div>
+                        <div class="region-count">3 Stories</div>
+                    </div>
+
+                    <div class="map-region oceania" data-region="oceania" title="Click to see stories from Oceania">
+                        <div class="region-icon">🌊</div>
+                        <div class="region-name">Oceania</div>
+                        <div class="region-count">3 Stories</div>
+                    </div>
+                </div>
+
+                <p style="text-align: center; margin-top: 2rem; color: #6B7280; font-size: 0.9rem;">
+                    💡 Tip: Click on any region above to jump to their stories below
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Regional Stories - Africa -->
+    <section id="africa" class="bg-light fade-in-section">
+        <div class="container">
+            <h2 class="section-title">🌍 Africa</h2>
+            <p class="section-subtitle">
+                Stories of resilience, innovation, and community empowerment
+            </p>
+
+            <div class="card-grid">
+                <div class="card">
+                    <div class="card-image">🇰🇪</div>
+                    <h3>Sarah Mwangi - Kenya</h3>
+                    <p><strong>Age: 18 | Project: Clean Water Initiative</strong></p>
+                    <p>Sarah installed 25 rainwater harvesting systems in her rural community, providing clean water to over 500 families. Her project reduced waterborne diseases by 60% and freed up time for girls to attend school instead of walking hours to fetch water.</p>
+                    <p class="highlight mt-1">"Water is life. Everyone deserves access to this basic human right."</p>
+                </div>
+
+                <div class="card">
+                    <div class="card-image">🇳🇬</div>
+                    <h3>Chidi Okonkwo - Nigeria</h3>
+                    <p><strong>Age: 17 | Project: Tech Skills for Youth</strong></p>
+                    <p>Chidi founded a free coding bootcamp that has trained 300+ young people in web development and digital skills. 70% of graduates have found employment or started freelance careers, breaking the cycle of unemployment in their communities.</p>
+                    <p class="highlight mt-1">"Technology is the bridge to opportunity. I'm building that bridge for my peers."</p>
+                </div>
+
+                <div class="card">
+                    <div class="card-image">🇿🇦</div>
+                    <h3>Naledi Khumalo - South Africa</h3>
+                    <p><strong>Age: 16 | Project: Reading Revolution</strong></p>
+                    <p>Naledi created mobile libraries in townships, bringing books and literacy programs to underserved communities. Her initiative has sparked a love of reading in 1,000+ children and improved literacy rates in participating schools by 35%.</p>
+                    <p class="highlight mt-1">"Books open minds and change lives. Every child deserves that magic."</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Regional Stories - Asia -->
+    <section id="asia" class="fade-in-section">
+        <div class="container">
+            <h2 class="section-title">🌏 Asia</h2>
+            <p class="section-subtitle">
+                Innovation, tradition, and transformative action across the continent
+            </p>
+
+            <div class="card-grid">
+                <div class="card">
+                    <div class="card-image">🇮🇳</div>
+                    <h3>Priya Sharma - India</h3>
+                    <p><strong>Age: 17 | Project: Girls in STEM</strong></p>
+                    <p>Priya runs science workshops for girls in rural areas, inspiring 500+ girls to pursue careers in science and technology. She provides free materials, mentorship, and connects participants with female scientists who serve as role models.</p>
+                    <p class="highlight mt-1">"Science has no gender. I'm proving that to the next generation."</p>
+                </div>
+
+                <div class="card">
+                    <div class="card-image">🇵🇭</div>
+                    <h3>Miguel Santos - Philippines</h3>
+                    <p><strong>Age: 18 | Project: Disaster Preparedness Youth Corps</strong></p>
+                    <p>After surviving a typhoon, Miguel trained 200+ youth volunteers in disaster response and emergency preparedness. His team has helped coordinate relief efforts during 5 major disasters, saving countless lives and rebuilding communities.</p>
+                    <p class="highlight mt-1">"We can't stop disasters, but we can prepare and protect our communities."</p>
+                </div>
+
+                <div class="card">
+                    <div class="card-image">🇯🇵</div>
+                    <h3>Yuki Tanaka - Japan</h3>
+                    <p><strong>Age: 16 | Project: Elderly-Youth Connection Program</strong></p>
+                    <p>Yuki bridges the generation gap by connecting youth volunteers with elderly residents. The program combats loneliness, preserves cultural traditions, and has created meaningful relationships between 300+ seniors and young people.</p>
+                    <p class="highlight mt-1">"Our elders have wisdom; we have energy. Together, we're unstoppable."</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Regional Stories - Europe -->
+    <section id="europe" class="bg-light fade-in-section">
+        <div class="container">
+            <h2 class="section-title">🇪🇺 Europe</h2>
+            <p class="section-subtitle">
+                Leading the way in sustainability and social innovation
+            </p>
+
+            <div class="card-grid">
+                <div class="card">
+                    <div class="card-image">🇩🇪</div>
+                    <h3>Emma Mueller - Germany</h3>
+                    <p><strong>Age: 17 | Project: Zero Waste Schools</strong></p>
+                    <p>Emma implemented comprehensive recycling and composting programs in 10 schools, reducing waste by 80%. She educates students about sustainability and has inspired similar initiatives in 30+ schools across the country.</p>
+                    <p class="highlight mt-1">"Small daily actions create massive environmental impact."</p>
+                </div>
+
+                <div class="card">
+                    <div class="card-image">🇮🇹</div>
+                    <h3>Marco Rossi - Italy</h3>
+                    <p><strong>Age: 18 | Project: Refugee Integration Through Sports</strong></p>
+                    <p>Marco founded a soccer league that brings together refugee and local youth, fostering friendship and integration. 150+ young people participate, breaking down cultural barriers and building a more inclusive community.</p>
+                    <p class="highlight mt-1">"Football speaks every language and unites every culture."</p>
+                </div>
+
+                <div class="card">
+                    <div class="card-image">🇸🇪</div>
+                    <h3>Astrid Johansson - Sweden</h3>
+                    <p><strong>Age: 16 | Project: Mental Health Peer Support</strong></p>
+                    <p>Astrid created a peer counseling network in schools, trained 50 youth counselors, and established safe spaces where students can discuss mental health openly. The program has supported 800+ students dealing with anxiety and depression.</p>
+                    <p class="highlight mt-1">"Talking saves lives. We're creating spaces where it's okay to not be okay."</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Regional Stories - Americas -->
+    <section id="americas" class="fade-in-section">
+        <div class="container">
+            <h2 class="section-title">🌎 Americas</h2>
+            <p class="section-subtitle">
+                Diverse voices driving change from north to south
+            </p>
+
+            <div class="card-grid">
+                <div class="card">
+                    <div class="card-image">🇺🇸</div>
+                    <h3>Jordan Williams - USA</h3>
+                    <p><strong>Age: 17 | Project: Youth Voter Engagement</strong></p>
+                    <p>Jordan registered 5,000+ young voters and created educational content about civic engagement. His initiative increased youth voter turnout by 25% in his county and inspired similar campaigns nationwide.</p>
+                    <p class="highlight mt-1">"Our generation has the power. We just need to use it."</p>
+                </div>
+
+                <div class="card">
+                    <div class="card-image">🇧🇷</div>
+                    <h3>Isabella Silva - Brazil</h3>
+                    <p><strong>Age: 18 | Project: Favela Arts Program</strong></p>
+                    <p>Isabella brings free art classes to youth in favelas, providing creative outlets and alternatives to street violence. 400+ young people have participated, with many going on to pursue careers in arts and design.</p>
+                    <p class="highlight mt-1">"Art transforms pain into beauty and gives hope where there was none."</p>
+                </div>
+
+                <div class="card">
+                    <div class="card-image">🇨🇦</div>
+                    <h3>Alex Chen - Canada</h3>
+                    <p><strong>Age: 16 | Project: Indigenous Youth Voices</strong></p>
+                    <p>Alex created a platform amplifying Indigenous youth voices, sharing their stories, culture, and challenges. The initiative has reached 100,000+ people and strengthened cultural pride among Indigenous youth.</p>
+                    <p class="highlight mt-1">"Our stories deserve to be heard. Our culture deserves to thrive."</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Regional Stories - Oceania -->
+    <section id="oceania" class="bg-light fade-in-section">
+        <div class="container">
+            <h2 class="section-title">🌊 Oceania</h2>
+            <p class="section-subtitle">
+                Island voices leading environmental and cultural preservation
+            </p>
+
+            <div class="card-grid">
+                <div class="card">
+                    <div class="card-image">🇦🇺</div>
+                    <h3>Sophie Taylor - Australia</h3>
+                    <p><strong>Age: 17 | Project: Save the Reef Youth Campaign</strong></p>
+                    <p>Sophie mobilized 10,000+ youth to advocate for coral reef protection. Her petition led to new environmental policies, and her educational campaign has raised awareness about ocean conservation across the country.</p>
+                    <p class="highlight mt-1">"The reef is dying, but our generation won't let it die in silence."</p>
+                </div>
+
+                <div class="card">
+                    <div class="card-image">🇳🇿</div>
+                    <h3>Aroha Patel - New Zealand</h3>
+                    <p><strong>Age: 16 | Project: Māori Language Revival</strong></p>
+                    <p>Aroha created fun, engaging social media content teaching Māori language to youth. Her videos have reached 500,000+ views, sparking renewed interest in indigenous language preservation among young people.</p>
+                    <p class="highlight mt-1">"Language carries our identity. I'm making sure it never fades."</p>
+                </div>
+
+                <div class="card">
+                    <div class="card-image">🇫🇯</div>
+                    <h3>Seru Nakavika - Fiji</h3>
+                    <p><strong>Age: 18 | Project: Climate Action Youth Network</strong></p>
+                    <p>As his island faces climate change threats, Seru organized youth-led reforestation and coastal protection projects. His network has planted 20,000 trees and educated 2,000+ young people about climate adaptation.</p>
+                    <p class="highlight mt-1">"Our islands are sinking, but we're rising up to fight for our future."</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Stats Section -->
+    <section class="stats">
+        <div class="container">
+            <h2 style="font-size: 2.5rem; margin-bottom: 1rem;">A Truly Global Movement</h2>
+            <p style="font-size: 1.2rem; margin-bottom: 2rem;">Our community spans every continent and celebrates every culture</p>
+
+            <div class="stats-grid">
+                <div class="stat-item">
+                    <h3>120+</h3>
+                    <p>Countries Represented</p>
+                </div>
+
+                <div class="stat-item">
+                    <h3>5,000+</h3>
+                    <p>Active Projects</p>
+                </div>
+
+                <div class="stat-item">
+                    <h3>50,000+</h3>
+                    <p>Youth Leaders</p>
+                </div>
+
+                <div class="stat-item">
+                    <h3>2M+</h3>
+                    <p>Lives Impacted</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Call to Action -->
+    <section class="fade-in-section">
+        <div class="container text-center">
+            <h2 class="section-title">Add Your Voice to the Map</h2>
+            <p class="section-subtitle">
+                Share your story and inspire young people around the world
+            </p>
+            <a href="join.html" class="btn">Join the Global Movement</a>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>Voices of Tomorrow</h3>
+                <p>Empowering youth worldwide to share their stories, ideas, and create positive change in their communities.</p>
+            </div>
+
+            <div class="footer-section">
+                <h3>Quick Links</h3>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="inspiration.html">Inspiration Wall</a></li>
+                    <li><a href="learn.html">Learn & Grow</a></li>
+                    <li><a href="map.html">Global Voices Map</a></li>
+                    <li><a href="join.html">Join the Movement</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-section">
+                <h3>Connect With Us</h3>
+                <ul>
+                    <li><a href="#">Facebook</a></li>
+                    <li><a href="#">Instagram</a></li>
+                    <li><a href="#">Twitter</a></li>
+                    <li><a href="#">YouTube</a></li>
+                    <li><a href="#">LinkedIn</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-section">
+                <h3>Contact</h3>
+                <ul>
+                    <li>Email: hello@voicesoftomorrow.org</li>
+                    <li>Support: support@voicesoftomorrow.org</li>
+                    <li>Partnership: partners@voicesoftomorrow.org</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <p>&copy; 2025 Voices of Tomorrow. All rights reserved. | Empowering youth to change the world, one story at a time.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Load stats from Supabase (edited via backoffice)
+        document.addEventListener('DOMContentLoaded', async function() {
+            try {
+                const { data, error } = await supabaseClient
+                    .from('site_content')
+                    .select('*');
+
+                if (error) {
+                    console.error('Error loading content:', error);
+                    return;
+                }
+
+                // Convert to object
+                const content = {};
+                data.forEach(item => {
+                    content[item.key] = item.value;
+                });
+
+                // Update stats
+                const statItems = document.querySelectorAll('.stats-grid .stat-item h3');
+                if (statItems.length >= 4) {
+                    statItems[0].textContent = content.countries || '120+';
+                    statItems[1].textContent = content.projects_launched || '5,000+';
+                    statItems[2].textContent = content.total_members || '50,000+';
+                    statItems[3].textContent = content.lives_impacted || '2M+';
+                }
+            } catch (error) {
+                console.error('Failed to load content:', error);
+            }
+        });
+
+        // Load and update regional story counts
+        document.addEventListener('DOMContentLoaded', async function() {
+            try {
+                console.log('🔵 Loading regional data...');
+
+                // Country to region mapping
+                const countryRegions = {
+                    // Americas
+                    'USA': 'americas', 'United States': 'americas', 'Canada': 'americas', 'Mexico': 'americas',
+                    'Brazil': 'americas', 'Argentina': 'americas', 'Colombia': 'americas', 'Chile': 'americas',
+                    // Europe
+                    'United Kingdom': 'europe', 'France': 'europe', 'Germany': 'europe', 'Spain': 'europe',
+                    'Italy': 'europe', 'Netherlands': 'europe', 'Sweden': 'europe', 'Poland': 'europe',
+                    // Africa
+                    'Egypt': 'africa', 'Kenya': 'africa', 'Nigeria': 'africa', 'South Africa': 'africa',
+                    'Ethiopia': 'africa', 'Ghana': 'africa', 'Morocco': 'africa', 'Tanzania': 'africa',
+                    // Asia
+                    'China': 'asia', 'India': 'asia', 'Japan': 'asia', 'South Korea': 'asia',
+                    'Indonesia': 'asia', 'Philippines': 'asia', 'Pakistan': 'asia', 'Bangladesh': 'asia',
+                    'Thailand': 'asia', 'Vietnam': 'asia', 'Jordan': 'asia', 'Afghanistan': 'asia',
+                    // Oceania
+                    'Australia': 'oceania', 'New Zealand': 'oceania', 'Fiji': 'oceania'
+                };
+
+                // Load featured stories
+                const { data: stories, error } = await supabaseClient
+                    .from('featured_stories')
+                    .select('country');
+
+                if (error) throw error;
+
+                // Count stories by region
+                const regionCounts = {
+                    'americas': 0,
+                    'europe': 0,
+                    'africa': 0,
+                    'asia': 0,
+                    'oceania': 0
+                };
+
+                stories.forEach(story => {
+                    const region = countryRegions[story.country];
+                    if (region) {
+                        regionCounts[region]++;
+                    }
+                });
+
+                console.log('📊 Region counts:', regionCounts);
+
+                // Update region counts in the UI
+                Object.keys(regionCounts).forEach(region => {
+                    const regionElement = document.querySelector(`.map-region[data-region="${region}"] .region-count`);
+                    if (regionElement) {
+                        const count = regionCounts[region];
+                        regionElement.textContent = `${count} ${count === 1 ? 'Story' : 'Stories'}`;
+                    }
+                });
+
+                console.log('✅ Regional data updated');
+
+            } catch (error) {
+                console.error('❌ Error loading regional data:', error);
+            }
+        });
+    </script>
+</body>
+</html>

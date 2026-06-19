@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Voices of Tomorrow - Empowering Youth Worldwide</title>
+    <link rel="stylesheet" href="styles.css">
+    <!-- Supabase JS Client -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="supabase-config.js"></script>
+    <script src="script.js" defer></script>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav>
+        <div class="container">
+            <a href="index.html" class="logo">
+                🌟 Voices <span>of Tomorrow</span>
+            </a>
+            <button class="mobile-menu-toggle" id="mobileMenuToggle" aria-label="Toggle menu">
+                ☰
+            </button>
+            <ul id="mobileMenu">
+                <li><a href="index.html" class="active">Home</a></li>
+                <li><a href="inspiration.html">Inspiration Wall</a></li>
+                <li><a href="learn.html">Learn & Grow</a></li>
+                <li><a href="map.html">Global Voices</a></li>
+                <li><a href="join.html">Join Us</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <h1>Empowering <span class="gold-text">Youth</span> Worldwide</h1>
+            <p>Join a global community of young changemakers who are sharing their stories, ideas, and projects to create a better tomorrow. Your voice matters. Your dreams matter. Your impact matters.</p>
+            <a href="join.html" class="btn">Join the Movement</a>
+        </div>
+    </section>
+
+    <!-- Mission Section -->
+    <section data-aos="fade-up">
+        <div class="container">
+            <h2 class="section-title">Our Mission</h2>
+            <p class="section-subtitle">
+                Voices of Tomorrow is a global youth empowerment platform dedicated to amplifying the voices of young people everywhere.
+                We believe that every young person has a unique story, brilliant ideas, and the power to create positive change in their communities and beyond.
+            </p>
+
+            <div class="card-grid">
+                <div class="card" data-aos="zoom-in" data-aos-delay="100">
+                    <div class="card-image">💡</div>
+                    <h3>Share Your Ideas</h3>
+                    <p>Have an innovative solution to a problem? Share your ideas with a global audience and connect with like-minded youth who can help bring your vision to life.</p>
+                </div>
+
+                <div class="card" data-aos="zoom-in" data-aos-delay="200">
+                    <div class="card-image">🌍</div>
+                    <h3>Create Change</h3>
+                    <p>Learn from youth-led projects making a real difference worldwide. Get inspired, collaborate, and launch your own initiative to tackle challenges in your community.</p>
+                </div>
+
+                <div class="card" data-aos="zoom-in" data-aos-delay="300">
+                    <div class="card-image">🤝</div>
+                    <h3>Connect & Collaborate</h3>
+                    <p>Build meaningful connections with passionate young leaders from different cultures and backgrounds. Together, we're stronger and more creative.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Featured Stories Section -->
+    <section class="bg-light" data-aos="fade-up">
+        <div class="container">
+            <h2 class="section-title">Featured Stories</h2>
+            <p class="section-subtitle">
+                Meet inspiring young people who are making waves in their communities and beyond
+            </p>
+
+            <div class="card-grid" id="featuredStoriesGrid">
+                <!-- Stories will be loaded dynamically from Supabase -->
+                <div class="card" style="grid-column: 1/-1; text-align: center; padding: 3rem;">
+                    <p style="color: #9CA3AF;">Loading inspiring stories...</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Stats Section -->
+    <section class="stats">
+        <div class="container">
+            <h2 style="font-size: 2.5rem; margin-bottom: 1rem;">Our Growing Community</h2>
+            <p style="font-size: 1.2rem; margin-bottom: 2rem;">Together, we're creating a movement of young changemakers</p>
+
+            <div class="stats-grid">
+                <div class="stat-item">
+                    <h3>50,000+</h3>
+                    <p>Young Voices</p>
+                </div>
+
+                <div class="stat-item">
+                    <h3>120+</h3>
+                    <p>Countries Represented</p>
+                </div>
+
+                <div class="stat-item">
+                    <h3>5,000+</h3>
+                    <p>Projects Launched</p>
+                </div>
+
+                <div class="stat-item">
+                    <h3>2M+</h3>
+                    <p>Lives Impacted</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Call to Action Section -->
+    <section data-aos="zoom-in">
+        <div class="container text-center">
+            <h2 class="section-title">Ready to Share Your Voice?</h2>
+            <p class="section-subtitle">
+                Join thousands of young changemakers from around the world. Share your story, connect with peers, and be part of something bigger.
+            </p>
+            <a href="join.html" class="btn">Get Started Today</a>
+            <a href="inspiration.html" class="btn btn-outline" style="margin-left: 1rem;">Explore Stories</a>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>Voices of Tomorrow</h3>
+                <p>Empowering youth worldwide to share their stories, ideas, and create positive change in their communities.</p>
+            </div>
+
+            <div class="footer-section">
+                <h3>Quick Links</h3>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="inspiration.html">Inspiration Wall</a></li>
+                    <li><a href="learn.html">Learn & Grow</a></li>
+                    <li><a href="map.html">Global Voices Map</a></li>
+                    <li><a href="join.html">Join the Movement</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-section">
+                <h3>Connect With Us</h3>
+                <ul>
+                    <li><a href="#">Facebook</a></li>
+                    <li><a href="#">Instagram</a></li>
+                    <li><a href="#">Twitter</a></li>
+                    <li><a href="#">YouTube</a></li>
+                    <li><a href="#">LinkedIn</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-section">
+                <h3>Contact</h3>
+                <ul>
+                    <li>Email: hello@voicesoftomorrow.org</li>
+                    <li>Support: support@voicesoftomorrow.org</li>
+                    <li>Partnership: partners@voicesoftomorrow.org</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <p>&copy; 2025 Voices of Tomorrow. All rights reserved. | Empowering youth to change the world, one story at a time.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Load content from Supabase (edited via backoffice)
+        document.addEventListener('DOMContentLoaded', async function() {
+            console.log('🔵 Starting to load content from Supabase...');
+
+            try {
+                // Check if supabase client exists
+                if (!window.supabaseClient) {
+                    console.error('❌ Supabase client not found!');
+                    console.warn('Using default content values');
+                    return;
+                }
+
+                console.log('🔵 Fetching data from site_content table...');
+
+                // Fetch all site content from Supabase
+                const { data, error } = await supabaseClient
+                    .from('site_content')
+                    .select('*');
+
+                if (error) {
+                    console.error('❌ Error loading content:', error);
+                    console.warn('Using default content values');
+                    return;
+                }
+
+                if (!data || data.length === 0) {
+                    console.warn('⚠️ No content found in database, using defaults');
+                    return;
+                }
+
+                console.log('✅ Data loaded successfully:', data);
+
+                // Convert array to object for easy lookup
+                const content = {};
+                data.forEach(item => {
+                    content[item.key] = item.value;
+                });
+
+                console.log('📊 Content object:', content);
+
+                // Update Stats
+                const statItems = document.querySelectorAll('.stat-item h3');
+                console.log('📊 Found stat items:', statItems.length);
+
+                if (statItems.length >= 4) {
+                    statItems[0].textContent = content.total_members || '50,000+';
+                    statItems[1].textContent = content.countries || '120+';
+                    statItems[2].textContent = content.projects_launched || '5,000+';
+                    statItems[3].textContent = content.lives_impacted || '2M+';
+                    console.log('✅ Stats updated to:', {
+                        members: statItems[0].textContent,
+                        countries: statItems[1].textContent,
+                        projects: statItems[2].textContent,
+                        lives: statItems[3].textContent
+                    });
+                }
+
+                // Update Mission Statement
+                const missionText = document.querySelector('section[data-aos="fade-up"] .section-subtitle');
+                if (missionText && content.mission_statement) {
+                    missionText.textContent = content.mission_statement;
+                    console.log('✅ Mission updated');
+                }
+
+                // Update Hero Content
+                const heroTitle = document.querySelector('.hero h1');
+                const heroSubtitle = document.querySelector('.hero p');
+
+                if (heroTitle && content.hero_title) {
+                    // Preserve the gold-text span styling
+                    const words = content.hero_title.split(' ');
+                    if (words.length >= 2) {
+                        heroTitle.innerHTML = words.slice(0, -1).join(' ') + ' <span class="gold-text">' + words[words.length - 1] + '</span>';
+                    } else {
+                        heroTitle.textContent = content.hero_title;
+                    }
+                    console.log('✅ Hero title updated');
+                }
+
+                if (heroSubtitle && content.hero_subtitle) {
+                    heroSubtitle.textContent = content.hero_subtitle;
+                    console.log('✅ Hero subtitle updated');
+                }
+
+                // Load Featured Stories
+                await loadFeaturedStories();
+
+            } catch (error) {
+                console.error('❌ Failed to load content:', error);
+            }
+        });
+
+        // Load Featured Stories from Database
+        async function loadFeaturedStories() {
+            const grid = document.getElementById('featuredStoriesGrid');
+
+            // Safety check
+            if (!grid) {
+                console.warn('Featured stories grid not found on page');
+                return;
+            }
+
+            try {
+                console.log('🔵 Loading featured stories...');
+
+                // Check if supabase client exists
+                if (!window.supabaseClient) {
+                    console.warn('Supabase client not available, skipping featured stories');
+                    grid.innerHTML = '<div class="card" style="grid-column: 1/-1; text-align: center; padding: 3rem;"><p style="color: #9CA3AF;">Stories temporarily unavailable.</p></div>';
+                    return;
+                }
+
+                const { data, error } = await supabaseClient
+                    .from('featured_stories')
+                    .select('*')
+                    .eq('is_featured', true)
+                    .order('display_order', { ascending: true });
+
+                if (error) throw error;
+
+                if (!data || data.length === 0) {
+                    grid.innerHTML = '<div class="card" style="grid-column: 1/-1; text-align: center; padding: 3rem;"><p style="color: #9CA3AF;">No featured stories yet.</p></div>';
+                    return;
+                }
+
+                console.log('✅ Loaded', data.length, 'featured stories');
+
+                grid.innerHTML = data.map((story, index) => `
+                    <div class="card" data-aos="fade-left" data-aos-delay="${index * 150}">
+                        <div class="card-image">${story.icon || '⭐'}</div>
+                        <h3>${story.title}</h3>
+                        <p>${story.story}</p>
+                        <div class="card-meta">
+                            <span>📍 ${story.country}</span>
+                            <span>🏷️ ${story.category}</span>
+                        </div>
+                    </div>
+                `).join('');
+
+            } catch (error) {
+                console.error('❌ Error loading featured stories:', error);
+                grid.innerHTML = '<div class="card" style="grid-column: 1/-1; text-align: center; padding: 3rem;"><p style="color: #EF4444;">Failed to load stories. Please refresh.</p></div>';
+            }
+        }
+    </script>
+</body>
+</html>

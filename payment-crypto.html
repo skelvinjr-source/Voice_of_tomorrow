@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cryptocurrency Payment - Voices of Tomorrow</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="payment-config.js"></script>
+    <style>
+        .payment-container {
+            min-height: 100vh;
+            background: linear-gradient(135deg, #F59E0B 0%, #D97706 100%);
+            padding: 4rem 2rem;
+        }
+
+        .payment-box {
+            background: white;
+            max-width: 700px;
+            margin: 0 auto;
+            border-radius: 20px;
+            padding: 3rem;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.3);
+        }
+
+        .crypto-logo {
+            font-size: 4rem;
+            text-align: center;
+            margin-bottom: 1rem;
+        }
+
+        .payment-box h1 {
+            color: #F59E0B;
+            text-align: center;
+            margin-bottom: 0.5rem;
+        }
+
+        .crypto-selector {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 1rem;
+            margin: 2rem 0;
+        }
+
+        .crypto-option {
+            border: 2px solid #E5E7EB;
+            border-radius: 12px;
+            padding: 1.5rem;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .crypto-option:hover {
+            border-color: #F59E0B;
+            background: #FEF3C7;
+        }
+
+        .crypto-option.selected {
+            border-color: #F59E0B;
+            background: #FEF3C7;
+            border-width: 3px;
+        }
+
+        .crypto-option .icon {
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .crypto-option .name {
+            font-weight: 600;
+            color: #111827;
+        }
+
+        .payment-details {
+            background: #F3F4F6;
+            padding: 2rem;
+            border-radius: 12px;
+            margin: 2rem 0;
+            display: none;
+        }
+
+        .payment-details.active {
+            display: block;
+        }
+
+        .qr-code {
+            text-align: center;
+            margin: 1.5rem 0;
+        }
+
+        .qr-placeholder {
+            width: 200px;
+            height: 200px;
+            background: white;
+            border: 2px solid #D1D5DB;
+            border-radius: 12px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3rem;
+        }
+
+        .wallet-address {
+            background: white;
+            padding: 1rem;
+            border-radius: 8px;
+            font-family: monospace;
+            word-break: break-all;
+            font-size: 0.9rem;
+            margin: 1rem 0;
+        }
+
+        .copy-btn {
+            background: #F59E0B;
+            color: white;
+            padding: 0.75rem 1.5rem;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            width: 100%;
+            margin-top: 0.5rem;
+        }
+
+        .copy-btn:hover {
+            background: #D97706;
+        }
+
+        .amount-box {
+            background: #FEF3C7;
+            padding: 1.5rem;
+            border-radius: 12px;
+            text-align: center;
+            margin: 1.5rem 0;
+        }
+
+        .amount-box .label {
+            color: #92400E;
+            font-size: 0.9rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .amount-box .amount {
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: #78350F;
+            font-family: monospace;
+        }
+
+        .instructions {
+            background: #FEE2E2;
+            padding: 1.5rem;
+            border-radius: 12px;
+            margin: 2rem 0;
+        }
+
+        .instructions h4 {
+            color: #991B1B;
+            margin-bottom: 1rem;
+        }
+
+        .confirm-btn {
+            background: #10B981;
+            color: white;
+            padding: 1rem 2rem;
+            border: none;
+            border-radius: 8px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            width: 100%;
+            margin-top: 1.5rem;
+        }
+
+        .confirm-btn:hover {
+            background: #059669;
+        }
+
+        .back-link {
+            text-align: center;
+            margin-top: 2rem;
+        }
+
+        .back-link a {
+            color: #F59E0B;
+            text-decoration: none;
+            font-weight: 600;
+        }
+    </style>
+</head>
+<body>
+    <div class="payment-container">
+        <div class="payment-box">
+            <div class="crypto-logo">₿</div>
+            <h1>Cryptocurrency Payment</h1>
+            <p style="text-align: center; color: #6B7280;">Pay with Bitcoin, Ethereum, or USDT</p>
+
+            <!-- Crypto Selection -->
+            <div class="crypto-selector">
+                <div class="crypto-option" onclick="selectCrypto('bitcoin')">
+                    <div class="icon">₿</div>
+                    <div class="name">Bitcoin</div>
+                </div>
+                <div class="crypto-option" onclick="selectCrypto('ethereum')">
+                    <div class="icon">Ξ</div>
+                    <div class="name">Ethereum</div>
+                </div>
+                <div class="crypto-option" onclick="selectCrypto('usdt')">
+                    <div class="icon">₮</div>
+                    <div class="name">USDT</div>
+                </div>
+            </div>
+
+            <!-- Payment Details (shown after selection) -->
+            <div class="payment-details" id="paymentDetails">
+                <h3 style="text-align: center; color: #F59E0B; margin-bottom: 1.5rem;">
+                    Send <span id="selectedCrypto">Bitcoin</span>
+                </h3>
+
+                <!-- Amount -->
+                <div class="amount-box">
+                    <div class="label">Send Exactly:</div>
+                    <div class="amount" id="cryptoAmount">Loading...</div>
+                </div>
+
+                <!-- QR Code -->
+                <div class="qr-code">
+                    <div class="qr-placeholder">📱</div>
+                    <p style="color: #6B7280; font-size: 0.85rem; margin-top: 0.5rem;">
+                        Scan with your crypto wallet
+                    </p>
+                </div>
+
+                <!-- Wallet Address -->
+                <div>
+                    <strong style="color: #111827;">Wallet Address:</strong>
+                    <div class="wallet-address" id="walletAddress">
+                        Loading...
+                    </div>
+                    <button class="copy-btn" onclick="copyAddress()">📋 Copy Address</button>
+                </div>
+
+                <!-- Instructions -->
+                <div class="instructions">
+                    <h4>⚠️ Important Instructions:</h4>
+                    <ul style="margin-left: 1.5rem; color: #991B1B;">
+                        <li>Send the EXACT amount shown above</li>
+                        <li>Only send <strong id="selectedNetwork">Bitcoin</strong> to this address</li>
+                        <li>Payment will be confirmed after 1-3 network confirmations</li>
+                        <li>Do not send from an exchange (use your own wallet)</li>
+                        <li>Incorrect amount or wrong network = lost funds!</li>
+                    </ul>
+                </div>
+
+                <button class="confirm-btn" onclick="confirmPayment()">
+                    ✅ I've Sent the Payment
+                </button>
+            </div>
+
+            <div class="back-link">
+                <a href="payment-options.html">← Choose different payment method</a>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let selectedCryptoType = null;
+        let orderAmount = 0;
+
+        document.addEventListener('DOMContentLoaded', function() {
+            const amount = parseFloat(sessionStorage.getItem('paymentAmount')) || 0;
+            orderAmount = amount;
+        });
+
+        function selectCrypto(cryptoType) {
+            selectedCryptoType = cryptoType;
+
+            // Update UI
+            document.querySelectorAll('.crypto-option').forEach(el => {
+                el.classList.remove('selected');
+            });
+            event.currentTarget.classList.add('selected');
+
+            // Show payment details
+            document.getElementById('paymentDetails').classList.add('active');
+
+            // Load crypto details
+            loadCryptoDetails(cryptoType);
+        }
+
+        function loadCryptoDetails(cryptoType) {
+            const config = window.PaymentConfig.crypto;
+            const wallets = config.wallets;
+
+            let cryptoName, walletAddress, amount, networkName;
+
+            switch(cryptoType) {
+                case 'bitcoin':
+                    cryptoName = 'Bitcoin (BTC)';
+                    walletAddress = wallets.bitcoin;
+                    amount = (orderAmount / 60000).toFixed(8); // Rough estimate, you'd use an API
+                    networkName = 'Bitcoin';
+                    break;
+                case 'ethereum':
+                    cryptoName = 'Ethereum (ETH)';
+                    walletAddress = wallets.ethereum;
+                    amount = (orderAmount / 3000).toFixed(6); // Rough estimate
+                    networkName = 'Ethereum (ERC-20)';
+                    break;
+                case 'usdt':
+                    cryptoName = 'USDT (Tether)';
+                    walletAddress = wallets.usdt;
+                    amount = orderAmount.toFixed(2); // 1:1 with USD
+                    networkName = 'Ethereum (ERC-20)';
+                    break;
+            }
+
+            // Update UI
+            document.getElementById('selectedCrypto').textContent = cryptoName;
+            document.getElementById('selectedNetwork').textContent = networkName;
+            document.getElementById('cryptoAmount').textContent = amount + ' ' + cryptoType.toUpperCase();
+            document.getElementById('walletAddress').textContent = walletAddress;
+
+            // Store for confirmation
+            window.cryptoPaymentData = {
+                type: cryptoType,
+                address: walletAddress,
+                amount: amount
+            };
+        }
+
+        function copyAddress() {
+            const address = document.getElementById('walletAddress').textContent;
+            navigator.clipboard.writeText(address).then(() => {
+                const btn = event.currentTarget;
+                btn.textContent = '✓ Copied!';
+                btn.style.background = '#10B981';
+                setTimeout(() => {
+                    btn.textContent = '📋 Copy Address';
+                    btn.style.background = '';
+                }, 2000);
+            });
+        }
+
+        function confirmPayment() {
+            if (!window.cryptoPaymentData) {
+                alert('Please select a cryptocurrency first');
+                return;
+            }
+
+            // Store confirmation
+            sessionStorage.setItem('paymentConfirmed', 'true');
+            sessionStorage.setItem('paymentMethod', 'cryptocurrency');
+            sessionStorage.setItem('cryptoType', window.cryptoPaymentData.type);
+
+            // Redirect to pending confirmation
+            window.location.href = 'payment-pending.html';
+        }
+    </script>
+</body>
+</html>

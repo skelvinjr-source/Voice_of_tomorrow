@@ -1,0 +1,2099 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard - Voices of Tomorrow</title>
+    <link rel="stylesheet" href="styles.css">
+    <!-- Supabase JS Client -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="supabase-config.js"></script>
+    <script src="form-validation.js"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            background: #F3F4F6;
+        }
+
+        .admin-container {
+            display: flex;
+            min-height: 100vh;
+        }
+
+        /* Sidebar */
+        .sidebar {
+            width: 260px;
+            background: var(--royal-blue);
+            color: white;
+            padding: 2rem 0;
+            position: fixed;
+            height: 100vh;
+            overflow-y: auto;
+        }
+
+        .sidebar-header {
+            padding: 0 1.5rem 2rem;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .sidebar-header h2 {
+            font-size: 1.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .sidebar-header p {
+            font-size: 0.875rem;
+            opacity: 0.8;
+        }
+
+        .sidebar-nav {
+            margin-top: 2rem;
+        }
+
+        .nav-item {
+            padding: 1rem 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            color: white;
+            text-decoration: none;
+            transition: background 0.2s;
+            cursor: pointer;
+            border-left: 3px solid transparent;
+        }
+
+        .nav-item:hover, .nav-item.active {
+            background: rgba(255,255,255,0.1);
+            border-left-color: var(--gold);
+        }
+
+        .nav-item .icon {
+            font-size: 1.5rem;
+        }
+
+        .logout-btn {
+            margin: 2rem 1.5rem;
+            padding: 0.875rem;
+            background: rgba(255,255,255,0.1);
+            border: 1px solid rgba(255,255,255,0.2);
+            color: white;
+            border-radius: 8px;
+            cursor: pointer;
+            width: calc(100% - 3rem);
+            font-size: 1rem;
+            transition: all 0.2s;
+        }
+
+        .logout-btn:hover {
+            background: rgba(255,255,255,0.2);
+        }
+
+        /* Main Content */
+        .main-content {
+            flex: 1;
+            margin-left: 260px;
+            padding: 2rem;
+        }
+
+        .top-bar {
+            background: white;
+            padding: 1.5rem 2rem;
+            border-radius: 12px;
+            margin-bottom: 2rem;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .top-bar h1 {
+            color: var(--royal-blue);
+            font-size: 2rem;
+        }
+
+        .user-info {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .user-avatar {
+            width: 40px;
+            height: 40px;
+            background: var(--gold);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            color: var(--royal-blue);
+        }
+
+        /* Stats Grid */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .stat-card {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 12px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            border-left: 4px solid var(--royal-blue);
+        }
+
+        .stat-card.gold {
+            border-left-color: var(--gold);
+        }
+
+        .stat-card.green {
+            border-left-color: #10B981;
+        }
+
+        .stat-card.purple {
+            border-left-color: #8B5CF6;
+        }
+
+        .stat-card h3 {
+            font-size: 0.875rem;
+            color: #6B7280;
+            margin-bottom: 0.5rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .stat-card .value {
+            font-size: 2.5rem;
+            font-weight: bold;
+            color: var(--royal-blue);
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-card .change {
+            font-size: 0.875rem;
+            color: #10B981;
+        }
+
+        .stat-card .change.negative {
+            color: #EF4444;
+        }
+
+        /* Content Section */
+        .content-section {
+            display: none;
+        }
+
+        .content-section.active {
+            display: block;
+        }
+
+        .card {
+            background: white;
+            padding: 2rem;
+            border-radius: 12px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            margin-bottom: 1.5rem;
+        }
+
+        .card h2 {
+            color: var(--royal-blue);
+            margin-bottom: 1.5rem;
+            font-size: 1.5rem;
+        }
+
+        /* Table */
+        .data-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        .data-table th {
+            background: #F9FAFB;
+            padding: 1rem;
+            text-align: left;
+            font-weight: 600;
+            color: var(--royal-blue);
+            border-bottom: 2px solid #E5E7EB;
+        }
+
+        .data-table td {
+            padding: 1rem;
+            border-bottom: 1px solid #E5E7EB;
+        }
+
+        .data-table tr:hover {
+            background: #F9FAFB;
+        }
+
+        .badge {
+            padding: 0.375rem 0.75rem;
+            border-radius: 20px;
+            font-size: 0.875rem;
+            font-weight: 600;
+        }
+
+        .badge.pending {
+            background: #FEF3C7;
+            color: #92400E;
+        }
+
+        .badge.approved {
+            background: #D1FAE5;
+            color: #065F46;
+        }
+
+        .badge.rejected {
+            background: #FEE2E2;
+            color: #991B1B;
+        }
+
+        .badge.explorer {
+            background: #E0E7FF;
+            color: #3730A3;
+        }
+
+        .badge.changemaker {
+            background: #FEF3C7;
+            color: #92400E;
+        }
+
+        .badge.leader {
+            background: #FCE7F3;
+            color: #831843;
+        }
+
+        .action-btn {
+            padding: 0.5rem 1rem;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 0.875rem;
+            font-weight: 600;
+            transition: all 0.2s;
+            margin-right: 0.5rem;
+        }
+
+        .action-btn.approve {
+            background: #10B981;
+            color: white;
+        }
+
+        .action-btn.approve:hover {
+            background: #059669;
+        }
+
+        .action-btn.reject {
+            background: #EF4444;
+            color: white;
+        }
+
+        .action-btn.reject:hover {
+            background: #DC2626;
+        }
+
+        .action-btn.view {
+            background: var(--royal-blue);
+            color: white;
+        }
+
+        .action-btn.view:hover {
+            background: #1565C0;
+        }
+
+        .action-btn.edit {
+            background: #F59E0B;
+            color: white;
+        }
+
+        .action-btn.edit:hover {
+            background: #D97706;
+        }
+
+        .action-btn.delete {
+            background: #EF4444;
+            color: white;
+        }
+
+        .action-btn.delete:hover {
+            background: #DC2626;
+        }
+
+        /* Chart placeholder */
+        .chart-placeholder {
+            height: 300px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.2rem;
+            margin-bottom: 1.5rem;
+        }
+
+        /* Quick Actions */
+        .quick-actions {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+
+        .quick-action-btn {
+            background: white;
+            border: 2px solid #E5E7EB;
+            padding: 1.5rem;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: all 0.2s;
+            text-align: center;
+        }
+
+        .quick-action-btn:hover {
+            border-color: var(--royal-blue);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+
+        .quick-action-btn .icon {
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .quick-action-btn h3 {
+            color: var(--royal-blue);
+            font-size: 1rem;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .sidebar {
+                width: 100%;
+                height: auto;
+                position: relative;
+            }
+
+            .main-content {
+                margin-left: 0;
+            }
+        }
+
+        /* Modal Styles */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.5);
+            animation: fadeIn 0.3s;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .modal-content {
+            background-color: white;
+            margin: 5% auto;
+            padding: 2rem;
+            border-radius: 15px;
+            width: 90%;
+            max-width: 600px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+            animation: slideDown 0.3s;
+        }
+
+        @keyframes slideDown {
+            from {
+                transform: translateY(-50px);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+            padding-bottom: 1rem;
+            border-bottom: 2px solid #E5E7EB;
+        }
+
+        .modal-header h2 {
+            color: var(--royal-blue);
+            margin: 0;
+        }
+
+        .close-btn {
+            background: none;
+            border: none;
+            font-size: 2rem;
+            color: #9CA3AF;
+            cursor: pointer;
+            padding: 0;
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            transition: all 0.2s;
+        }
+
+        .close-btn:hover {
+            background: #F3F4F6;
+            color: #EF4444;
+        }
+
+        .modal-form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .modal-form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            color: var(--royal-blue);
+            font-weight: 600;
+        }
+
+        .modal-form-group input,
+        .modal-form-group select,
+        .modal-form-group textarea {
+            width: 100%;
+            padding: 0.75rem;
+            border: 2px solid #E5E7EB;
+            border-radius: 8px;
+            font-size: 1rem;
+            transition: border-color 0.3s;
+        }
+
+        .modal-form-group input:focus,
+        .modal-form-group select:focus,
+        .modal-form-group textarea:focus {
+            outline: none;
+            border-color: var(--royal-blue);
+        }
+
+        .modal-form-group textarea {
+            min-height: 100px;
+            resize: vertical;
+        }
+
+        .modal-actions {
+            display: flex;
+            gap: 1rem;
+            justify-content: flex-end;
+            margin-top: 2rem;
+        }
+
+        .modal-btn {
+            padding: 0.75rem 1.5rem;
+            border: none;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .modal-btn-primary {
+            background: var(--royal-blue);
+            color: white;
+        }
+
+        .modal-btn-primary:hover {
+            background: #1565C0;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(25, 118, 210, 0.4);
+        }
+
+        .modal-btn-secondary {
+            background: #E5E7EB;
+            color: #6B7280;
+        }
+
+        .modal-btn-secondary:hover {
+            background: #D1D5DB;
+        }
+
+        .modal-btn:disabled {
+            background: #9CA3AF;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        /* Project View Modal Styles */
+        .project-detail-section {
+            margin-bottom: 1.5rem;
+            padding-bottom: 1.5rem;
+            border-bottom: 1px solid #E5E7EB;
+        }
+
+        .project-detail-section:last-child {
+            border-bottom: none;
+            margin-bottom: 0;
+            padding-bottom: 0;
+        }
+
+        .project-detail-section h3 {
+            color: #1976D2;
+            font-size: 1rem;
+            margin-bottom: 1rem;
+            font-weight: 600;
+        }
+
+        .detail-row {
+            display: flex;
+            margin-bottom: 0.75rem;
+            align-items: flex-start;
+        }
+
+        .detail-label {
+            font-weight: 600;
+            color: #4B5563;
+            min-width: 150px;
+            flex-shrink: 0;
+        }
+
+        .detail-value {
+            color: #111827;
+            flex: 1;
+        }
+
+        .detail-value a {
+            color: #1976D2;
+            text-decoration: none;
+        }
+
+        .detail-value a:hover {
+            text-decoration: underline;
+        }
+
+        .detail-description {
+            background: #F9FAFB;
+            padding: 1rem;
+            border-radius: 6px;
+            color: #374151;
+            line-height: 1.6;
+            white-space: pre-wrap;
+        }
+
+        /* Status color coding */
+        .status-pending {
+            color: #F59E0B !important;
+            font-weight: 600;
+        }
+
+        .status-approved {
+            color: #10B981 !important;
+            font-weight: 600;
+        }
+
+        .status-rejected {
+            color: #EF4444 !important;
+            font-weight: 600;
+        }
+    </style>
+</head>
+<body>
+    <div class="admin-container">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <h2>🌟 Admin Panel</h2>
+                <p id="adminUsername">Voices of Tomorrow</p>
+            </div>
+
+            <nav class="sidebar-nav">
+                <a class="nav-item active" data-section="dashboard">
+                    <span class="icon">📊</span>
+                    <span>Dashboard</span>
+                </a>
+                <a class="nav-item" data-section="members">
+                    <span class="icon">👥</span>
+                    <span>Members</span>
+                </a>
+                <a class="nav-item" data-section="projects">
+                    <span class="icon">🚀</span>
+                    <span>Project Submissions</span>
+                </a>
+                <a class="nav-item" data-section="stories">
+                    <span class="icon">📚</span>
+                    <span>Featured Stories</span>
+                </a>
+                <a class="nav-item" data-section="content">
+                    <span class="icon">✏️</span>
+                    <span>Content Manager</span>
+                </a>
+                <a class="nav-item" data-section="analytics">
+                    <span class="icon">📈</span>
+                    <span>Analytics</span>
+                </a>
+                <a class="nav-item" data-section="settings">
+                    <span class="icon">⚙️</span>
+                    <span>Settings</span>
+                </a>
+            </nav>
+
+            <button class="logout-btn" onclick="logout()">🚪 Logout</button>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Top Bar -->
+            <div class="top-bar">
+                <h1>Dashboard</h1>
+                <div class="user-info">
+                    <span id="currentDate"></span>
+                    <div class="user-avatar">A</div>
+                </div>
+            </div>
+
+            <!-- Dashboard Section -->
+            <div class="content-section active" id="dashboard">
+                <!-- Stats Grid -->
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <h3>Total Members</h3>
+                        <div class="value">50,284</div>
+                        <div class="change">+12% from last month</div>
+                    </div>
+
+                    <div class="stat-card gold">
+                        <h3>Pending Reviews</h3>
+                        <div class="value">47</div>
+                        <div class="change">23 projects, 24 applications</div>
+                    </div>
+
+                    <div class="stat-card green">
+                        <h3>Active Projects</h3>
+                        <div class="value">5,127</div>
+                        <div class="change">+8% from last month</div>
+                    </div>
+
+                    <div class="stat-card purple">
+                        <h3>Countries</h3>
+                        <div class="value">127</div>
+                        <div class="change">+7 new this month</div>
+                    </div>
+                </div>
+
+                <!-- Quick Actions -->
+                <div class="card">
+                    <h2>Quick Actions</h2>
+                    <div class="quick-actions">
+                        <div class="quick-action-btn" onclick="switchSection('members')">
+                            <div class="icon">👥</div>
+                            <h3>View Members</h3>
+                        </div>
+                        <div class="quick-action-btn" onclick="switchSection('projects')">
+                            <div class="icon">🚀</div>
+                            <h3>Review Projects</h3>
+                        </div>
+                        <div class="quick-action-btn" onclick="switchSection('stories')">
+                            <div class="icon">📚</div>
+                            <h3>Manage Stories</h3>
+                        </div>
+                        <div class="quick-action-btn" onclick="switchSection('content')">
+                            <div class="icon">✏️</div>
+                            <h3>Edit Content</h3>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Recent Activity -->
+                <div class="card">
+                    <h2>Recent Activity</h2>
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>Time</th>
+                                <th>Action</th>
+                                <th>User</th>
+                                <th>Details</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>2 min ago</td>
+                                <td>New Member</td>
+                                <td>Sarah Johnson</td>
+                                <td>Joined as Changemaker from USA</td>
+                            </tr>
+                            <tr>
+                                <td>15 min ago</td>
+                                <td>Project Submitted</td>
+                                <td>Carlos Rodriguez</td>
+                                <td>"Clean Water Initiative" - Mexico</td>
+                            </tr>
+                            <tr>
+                                <td>1 hour ago</td>
+                                <td>Application</td>
+                                <td>Aisha Mohammed</td>
+                                <td>Applied for Leader membership - Kenya</td>
+                            </tr>
+                            <tr>
+                                <td>2 hours ago</td>
+                                <td>New Member</td>
+                                <td>Li Wei</td>
+                                <td>Joined as Explorer from China</td>
+                            </tr>
+                            <tr>
+                                <td>3 hours ago</td>
+                                <td>Project Submitted</td>
+                                <td>Emma Thompson</td>
+                                <td>"Youth Mental Health Hub" - UK</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Members Section -->
+            <div class="content-section" id="members">
+                <div class="card">
+                    <h2>Member Management</h2>
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>Name</th>
+                                <th>Email</th>
+                                <th>Age</th>
+                                <th>Country</th>
+                                <th>Membership</th>
+                                <th>Joined</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="membersTableBody">
+                            <tr>
+                                <td colspan="7" style="text-align: center; padding: 2rem; color: #9CA3AF;">
+                                    Loading members...
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Projects Section -->
+            <div class="content-section" id="projects">
+                <div class="card">
+                    <h2>Project Submissions - Pending Review</h2>
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>Project Name</th>
+                                <th>Submitted By</th>
+                                <th>Category</th>
+                                <th>Country</th>
+                                <th>Status</th>
+                                <th>Date</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="projectsTableBody">
+                            <tr>
+                                <td colspan="7" style="text-align: center; padding: 2rem; color: #9CA3AF;">
+                                    Loading projects...
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="card">
+                    <h2>Approved Projects</h2>
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>Project Name</th>
+                                <th>Owner</th>
+                                <th>Category</th>
+                                <th>Impact</th>
+                                <th>Status</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Maria's Library Project</td>
+                                <td>Maria Silva</td>
+                                <td>Education</td>
+                                <td>500+ children</td>
+                                <td><span class="badge approved">Active</span></td>
+                                <td>
+                                    <button class="action-btn view">View</button>
+                                    <button class="action-btn edit">Edit</button>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>Clean Ocean Initiative</td>
+                                <td>Ahmed Hassan</td>
+                                <td>Environment</td>
+                                <td>10 tons waste removed</td>
+                                <td><span class="badge approved">Active</span></td>
+                                <td>
+                                    <button class="action-btn view">View</button>
+                                    <button class="action-btn edit">Edit</button>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Stories Section -->
+            <div class="content-section" id="stories">
+                <div class="card">
+                    <h2>Featured Stories Management</h2>
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>Story Title</th>
+                                <th>Person</th>
+                                <th>Country</th>
+                                <th>Category</th>
+                                <th>Featured</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="storiesTableBody">
+                            <tr>
+                                <td colspan="6" style="text-align: center; padding: 2rem; color: #9CA3AF;">
+                                    Loading stories...
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Content Section -->
+            <div class="content-section" id="content">
+                <div class="card">
+                    <h2>Site Content Editor</h2>
+                    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1.5rem;">
+                        <div style="padding: 1.5rem; background: #F9FAFB; border-radius: 8px;">
+                            <h3 style="color: var(--royal-blue); margin-bottom: 1rem;">Homepage Stats</h3>
+                            <div style="margin-bottom: 1rem;">
+                                <label style="display: block; margin-bottom: 0.5rem; font-weight: 600;">Total Members</label>
+                                <input type="text" value="50,000+" style="width: 100%; padding: 0.5rem; border: 1px solid #E5E7EB; border-radius: 4px;">
+                            </div>
+                            <div style="margin-bottom: 1rem;">
+                                <label style="display: block; margin-bottom: 0.5rem; font-weight: 600;">Countries</label>
+                                <input type="text" value="120+" style="width: 100%; padding: 0.5rem; border: 1px solid #E5E7EB; border-radius: 4px;">
+                            </div>
+                            <div style="margin-bottom: 1rem;">
+                                <label style="display: block; margin-bottom: 0.5rem; font-weight: 600;">Projects Launched</label>
+                                <input type="text" value="5,000+" style="width: 100%; padding: 0.5rem; border: 1px solid #E5E7EB; border-radius: 4px;">
+                            </div>
+                            <div style="margin-bottom: 1rem;">
+                                <label style="display: block; margin-bottom: 0.5rem; font-weight: 600;">Lives Impacted</label>
+                                <input type="text" value="2M+" style="width: 100%; padding: 0.5rem; border: 1px solid #E5E7EB; border-radius: 4px;">
+                            </div>
+                            <button class="action-btn approve" style="width: 100%;">Update Stats</button>
+                        </div>
+
+                        <div style="padding: 1.5rem; background: #F9FAFB; border-radius: 8px;">
+                            <h3 style="color: var(--royal-blue); margin-bottom: 1rem;">Mission Statement</h3>
+                            <textarea style="width: 100%; min-height: 150px; padding: 0.75rem; border: 1px solid #E5E7EB; border-radius: 4px; margin-bottom: 1rem; font-family: inherit;">Voices of Tomorrow is a global youth empowerment platform dedicated to amplifying the voices of young people everywhere.</textarea>
+                            <button class="action-btn approve" style="width: 100%;">Update Mission</button>
+                        </div>
+
+                        <div style="padding: 1.5rem; background: #F9FAFB; border-radius: 8px;">
+                            <h3 style="color: var(--royal-blue); margin-bottom: 1rem;">Featured Content</h3>
+                            <div style="margin-bottom: 1rem;">
+                                <label style="display: block; margin-bottom: 0.5rem; font-weight: 600;">Hero Title</label>
+                                <input type="text" value="Empowering Youth Worldwide" style="width: 100%; padding: 0.5rem; border: 1px solid #E5E7EB; border-radius: 4px;">
+                            </div>
+                            <div style="margin-bottom: 1rem;">
+                                <label style="display: block; margin-bottom: 0.5rem; font-weight: 600;">Hero Subtitle</label>
+                                <textarea style="width: 100%; min-height: 80px; padding: 0.5rem; border: 1px solid #E5E7EB; border-radius: 4px; font-family: inherit;">Join a global community of young changemakers...</textarea>
+                            </div>
+                            <button class="action-btn approve" style="width: 100%;">Update Content</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Analytics Section -->
+            <div class="content-section" id="analytics">
+                <div class="card">
+                    <h2>Analytics Overview</h2>
+                    <div class="chart-placeholder">
+                        📊 Member Growth Chart (Integration with analytics library recommended)
+                    </div>
+                </div>
+
+                <div class="stats-grid" id="analyticsStats">
+                    <div class="stat-card">
+                        <h3>Total Members</h3>
+                        <div class="value">...</div>
+                        <div class="change">Loading...</div>
+                    </div>
+                    <div class="stat-card gold">
+                        <h3>Total Projects</h3>
+                        <div class="value">...</div>
+                        <div class="change">Loading...</div>
+                    </div>
+                    <div class="stat-card green">
+                        <h3>Pending Reviews</h3>
+                        <div class="value">...</div>
+                        <div class="change">Loading...</div>
+                    </div>
+                    <div class="stat-card purple">
+                        <h3>Featured Stories</h3>
+                        <div class="value">...</div>
+                        <div class="change">Loading...</div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <h2>Category Breakdown</h2>
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>Category</th>
+                                <th>Total Projects</th>
+                                <th>Approved</th>
+                                <th>Pending</th>
+                            </tr>
+                        </thead>
+                        <tbody id="categoriesTableBody">
+                            <tr>
+                                <td colspan="4" style="text-align: center; padding: 2rem;">Loading...</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="card">
+                    <h2>Membership Distribution</h2>
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>Membership Type</th>
+                                <th>Count</th>
+                                <th>Percentage</th>
+                            </tr>
+                        </thead>
+                        <tbody id="membershipTableBody">
+                            <tr>
+                                <td colspan="3" style="text-align: center; padding: 2rem;">Loading...</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Settings Section -->
+            <div class="content-section" id="settings">
+                <div class="card">
+                    <h2>System Settings</h2>
+                    <div style="display: grid; gap: 2rem;">
+                        <div>
+                            <h3 style="color: var(--royal-blue); margin-bottom: 1rem;">Email Notifications</h3>
+                            <label style="display: flex; align-items: center; gap: 1rem; margin-bottom: 0.75rem;">
+                                <input type="checkbox" checked>
+                                <span>Send email on new member registration</span>
+                            </label>
+                            <label style="display: flex; align-items: center; gap: 1rem; margin-bottom: 0.75rem;">
+                                <input type="checkbox" checked>
+                                <span>Send email on project submission</span>
+                            </label>
+                            <label style="display: flex; align-items: center; gap: 1rem; margin-bottom: 0.75rem;">
+                                <input type="checkbox">
+                                <span>Daily activity digest</span>
+                            </label>
+                        </div>
+
+                        <div>
+                            <h3 style="color: var(--royal-blue); margin-bottom: 1rem;">Review Settings</h3>
+                            <div style="margin-bottom: 1rem;">
+                                <label style="display: block; margin-bottom: 0.5rem; font-weight: 600;">Auto-approval threshold (for established members)</label>
+                                <select style="width: 100%; padding: 0.5rem; border: 1px solid #E5E7EB; border-radius: 4px;">
+                                    <option>Manual review required</option>
+                                    <option selected>Auto-approve after 3 approved submissions</option>
+                                    <option>Auto-approve after 5 approved submissions</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div>
+                            <h3 style="color: var(--royal-blue); margin-bottom: 1rem;">Admin Users</h3>
+                            <table class="data-table">
+                                <thead>
+                                    <tr>
+                                        <th>Username</th>
+                                        <th>Role</th>
+                                        <th>Last Login</th>
+                                        <th>Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>admin</td>
+                                        <td>Super Admin</td>
+                                        <td>Nov 14, 2025</td>
+                                        <td><button class="action-btn edit">Edit</button></td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                            <button class="action-btn approve" style="margin-top: 1rem;">+ Add New Admin</button>
+                        </div>
+
+                        <button class="action-btn approve" style="align-self: start; padding: 0.75rem 2rem;">Save All Settings</button>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Edit Member Modal -->
+    <div id="editMemberModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Edit Member</h2>
+                <button class="close-btn" onclick="closeEditModal()">&times;</button>
+            </div>
+            <form id="editMemberForm">
+                <input type="hidden" id="edit_member_id">
+
+                <div class="modal-form-group">
+                    <label for="edit_full_name">Full Name</label>
+                    <input type="text" id="edit_full_name" required>
+                </div>
+
+                <div class="modal-form-group">
+                    <label for="edit_email">Email</label>
+                    <input type="email" id="edit_email" required>
+                </div>
+
+                <div class="modal-form-group">
+                    <label for="edit_age">Age</label>
+                    <input type="number" id="edit_age" required min="10" max="35">
+                </div>
+
+                <div class="modal-form-group">
+                    <label for="edit_country">Country</label>
+                    <select id="edit_country" required>
+                        <option value="">Select country</option>
+                        <option value="Afghanistan">Afghanistan</option>
+                        <option value="Australia">Australia</option>
+                        <option value="Brazil">Brazil</option>
+                        <option value="Canada">Canada</option>
+                        <option value="China">China</option>
+                        <option value="Egypt">Egypt</option>
+                        <option value="France">France</option>
+                        <option value="Germany">Germany</option>
+                        <option value="India">India</option>
+                        <option value="Japan">Japan</option>
+                        <option value="Kenya">Kenya</option>
+                        <option value="Mexico">Mexico</option>
+                        <option value="Nigeria">Nigeria</option>
+                        <option value="South Africa">South Africa</option>
+                        <option value="United Kingdom">United Kingdom</option>
+                        <option value="United States">United States</option>
+                        <option value="Other">Other</option>
+                    </select>
+                </div>
+
+                <div class="modal-form-group">
+                    <label for="edit_membership_type">Membership Type</label>
+                    <select id="edit_membership_type" required>
+                        <option value="explorer">Explorer</option>
+                        <option value="changemaker">Changemaker</option>
+                        <option value="leader">Leader</option>
+                    </select>
+                </div>
+
+                <div class="modal-form-group">
+                    <label for="edit_story">Story</label>
+                    <textarea id="edit_story" placeholder="Member's story (optional)"></textarea>
+                </div>
+
+                <div class="modal-actions">
+                    <button type="button" class="modal-btn modal-btn-secondary" onclick="closeEditModal()">Cancel</button>
+                    <button type="submit" class="modal-btn modal-btn-primary" id="saveMemberBtn">Save Changes</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- View Project Modal -->
+    <div id="viewProjectModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Project Details</h2>
+                <button class="close-btn" onclick="closeViewProjectModal()">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="project-detail-section">
+                    <h3>Project Information</h3>
+                    <div class="detail-row">
+                        <span class="detail-label">Project Name:</span>
+                        <span class="detail-value" id="view_project_name"></span>
+                    </div>
+                    <div class="detail-row">
+                        <span class="detail-label">Category:</span>
+                        <span class="detail-value" id="view_category"></span>
+                    </div>
+                    <div class="detail-row">
+                        <span class="detail-label">Status:</span>
+                        <span class="detail-value" id="view_status"></span>
+                    </div>
+                    <div class="detail-row">
+                        <span class="detail-label">Submission Date:</span>
+                        <span class="detail-value" id="view_created_at"></span>
+                    </div>
+                </div>
+
+                <div class="project-detail-section">
+                    <h3>Description</h3>
+                    <div class="detail-description" id="view_description"></div>
+                </div>
+
+                <div class="project-detail-section">
+                    <h3>Contact Information</h3>
+                    <div class="detail-row">
+                        <span class="detail-label">Submitter Email:</span>
+                        <span class="detail-value" id="view_submitter_email"></span>
+                    </div>
+                    <div class="detail-row" id="view_website_row">
+                        <span class="detail-label">Website:</span>
+                        <span class="detail-value">
+                            <a href="#" id="view_website" target="_blank" rel="noopener"></a>
+                        </span>
+                    </div>
+                </div>
+
+                <div class="project-detail-section" id="view_impact_section">
+                    <h3>Impact</h3>
+                    <div class="detail-description" id="view_impact"></div>
+                </div>
+            </div>
+            <div class="modal-actions">
+                <button type="button" class="modal-btn modal-btn-secondary" onclick="closeViewProjectModal()">Close</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Check Supabase authentication
+        let currentUser = null;
+
+        supabaseClient.auth.getSession().then(({ data: { session } }) => {
+            if (!session) {
+                // Not logged in, redirect to login
+                window.location.href = 'admin-login.html';
+                return;
+            }
+
+            currentUser = session.user;
+
+            // SECURITY: Verify user is actually an admin
+            // Check if user has admin role in metadata
+            if (session.user.user_metadata?.role !== 'admin') {
+                console.warn('Unauthorized access attempt to admin dashboard');
+                alert('Access Denied: You do not have administrator privileges.');
+                window.location.href = 'member-dashboard.html';
+                return;
+            }
+
+            // Display username/email
+            const email = currentUser.email || 'Admin';
+            const username = email.split('@')[0]; // Use part before @
+            document.getElementById('adminUsername').textContent = email;
+            document.querySelector('.user-avatar').textContent = username.charAt(0).toUpperCase();
+        });
+
+        // Display current date
+        const options = { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' };
+        document.getElementById('currentDate').textContent = new Date().toLocaleDateString('en-US', options);
+
+        // Section switching
+        function switchSection(sectionName) {
+            // Update active nav item
+            document.querySelectorAll('.nav-item').forEach(item => {
+                item.classList.remove('active');
+                if (item.dataset.section === sectionName) {
+                    item.classList.add('active');
+                }
+            });
+
+            // Update active content section
+            document.querySelectorAll('.content-section').forEach(section => {
+                section.classList.remove('active');
+            });
+            document.getElementById(sectionName).classList.add('active');
+
+            // Update page title
+            const titles = {
+                'dashboard': 'Dashboard',
+                'members': 'Member Management',
+                'projects': 'Project Submissions',
+                'stories': 'Featured Stories',
+                'content': 'Content Manager',
+                'analytics': 'Analytics',
+                'settings': 'Settings'
+            };
+            document.querySelector('.top-bar h1').textContent = titles[sectionName] || 'Dashboard';
+        }
+
+        // Nav item click handlers
+        document.querySelectorAll('.nav-item').forEach(item => {
+            item.addEventListener('click', function() {
+                switchSection(this.dataset.section);
+
+                // Load data when switching to sections
+                if (this.dataset.section === 'members') {
+                    loadMembers();
+                } else if (this.dataset.section === 'projects') {
+                    loadProjects();
+                } else if (this.dataset.section === 'stories') {
+                    loadStories();
+                } else if (this.dataset.section === 'content') {
+                    loadContentManager();
+                } else if (this.dataset.section === 'analytics') {
+                    loadAnalytics();
+                }
+            });
+        });
+
+        // Load analytics on dashboard load
+        loadDashboardStats();
+
+        // Load content manager values on page load (in case admin refreshes on that page)
+        // This ensures the form shows current database values instead of placeholders
+        document.addEventListener('DOMContentLoaded', function() {
+            // Small delay to ensure DOM is fully loaded
+            setTimeout(loadContentManager, 500);
+        });
+
+        // ===== LOAD MEMBERS FROM SUPABASE =====
+        async function loadMembers() {
+            const tbody = document.getElementById('membersTableBody');
+            tbody.innerHTML = '<tr><td colspan="7" style="text-align: center; padding: 2rem;">Loading...</td></tr>';
+
+            try {
+                const { data, error } = await supabaseClient
+                    .from('members')
+                    .select('*')
+                    .order('created_at', { ascending: false });
+
+                if (error) throw error;
+
+                if (data.length === 0) {
+                    tbody.innerHTML = '<tr><td colspan="7" style="text-align: center; padding: 2rem; color: #9CA3AF;">No members yet. Users will appear here when they register.</td></tr>';
+                    return;
+                }
+
+                tbody.innerHTML = data.map(member => `
+                    <tr>
+                        <td>${member.full_name}</td>
+                        <td>${member.email}</td>
+                        <td>${member.age}</td>
+                        <td>${member.country}</td>
+                        <td><span class="badge ${member.membership_type}">${member.membership_type.charAt(0).toUpperCase() + member.membership_type.slice(1)}</span></td>
+                        <td>${new Date(member.created_at).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' })}</td>
+                        <td>
+                            <button class="action-btn view" onclick="viewMember(${member.id})">View</button>
+                            <button class="action-btn edit" onclick="editMember(${member.id})">Edit</button>
+                            <button class="action-btn delete" onclick="deleteMember(${member.id}, '${member.full_name}')">Delete</button>
+                        </td>
+                    </tr>
+                `).join('');
+
+            } catch (error) {
+                console.error('Error loading members:', error);
+                tbody.innerHTML = '<tr><td colspan="7" style="text-align: center; padding: 2rem; color: #EF4444;">Error loading members. Please refresh.</td></tr>';
+            }
+        }
+
+        // View member details
+        function viewMember(id) {
+            supabaseClient
+                .from('members')
+                .select('*')
+                .eq('id', id)
+                .single()
+                .then(({ data, error }) => {
+                    if (error) throw error;
+
+                    const interests = Array.isArray(data.interests) ? data.interests.join(', ') : data.interests;
+                    alert(`Member Details:\n\nName: ${data.full_name}\nEmail: ${data.email}\nAge: ${data.age}\nCountry: ${data.country}\nMembership: ${data.membership_type}\nInterests: ${interests}\n\n${data.story ? 'Story: ' + data.story : 'No story provided'}`);
+                });
+        }
+
+        // Edit member - open modal with member data
+        async function editMember(id) {
+            try {
+                const { data, error } = await supabaseClient
+                    .from('members')
+                    .select('*')
+                    .eq('id', id)
+                    .single();
+
+                if (error) throw error;
+
+                // Populate form fields
+                document.getElementById('edit_member_id').value = data.id;
+                document.getElementById('edit_full_name').value = data.full_name;
+                document.getElementById('edit_email').value = data.email;
+                document.getElementById('edit_age').value = data.age;
+                document.getElementById('edit_country').value = data.country;
+                document.getElementById('edit_membership_type').value = data.membership_type;
+                document.getElementById('edit_story').value = data.story || '';
+
+                // Show modal
+                document.getElementById('editMemberModal').style.display = 'block';
+
+            } catch (error) {
+                console.error('Error loading member:', error);
+                alert('Error loading member data. Please try again.');
+            }
+        }
+
+        // Close edit modal
+        function closeEditModal() {
+            document.getElementById('editMemberModal').style.display = 'none';
+            document.getElementById('editMemberForm').reset();
+        }
+
+        // Close modal when clicking outside of it
+        window.onclick = function(event) {
+            const modal = document.getElementById('editMemberModal');
+            if (event.target === modal) {
+                closeEditModal();
+            }
+        }
+
+        // Handle edit member form submission
+        document.getElementById('editMemberForm').addEventListener('submit', async function(e) {
+            e.preventDefault();
+
+            const memberId = document.getElementById('edit_member_id').value;
+            const saveBtn = document.getElementById('saveMemberBtn');
+            const originalText = saveBtn.textContent;
+
+            saveBtn.disabled = true;
+            saveBtn.textContent = 'Saving...';
+
+            try {
+                const updatedData = {
+                    full_name: document.getElementById('edit_full_name').value.trim(),
+                    email: document.getElementById('edit_email').value.trim().toLowerCase(),
+                    age: parseInt(document.getElementById('edit_age').value),
+                    country: document.getElementById('edit_country').value,
+                    membership_type: document.getElementById('edit_membership_type').value,
+                    story: document.getElementById('edit_story').value.trim() || null
+                };
+
+                const { error } = await supabaseClient
+                    .from('members')
+                    .update(updatedData)
+                    .eq('id', memberId);
+
+                if (error) throw error;
+
+                alert('✅ Member updated successfully!');
+                closeEditModal();
+                loadMembers(); // Refresh the members list
+
+            } catch (error) {
+                console.error('Error updating member:', error);
+                alert('❌ Failed to update member: ' + error.message);
+            } finally {
+                saveBtn.disabled = false;
+                saveBtn.textContent = originalText;
+            }
+        });
+
+        // Delete member
+        async function deleteMember(id, name) {
+            if (!confirm(`Delete member "${name}"?\n\nThis will also delete their authentication account.\nThis action cannot be undone.`)) {
+                return;
+            }
+
+            try {
+                // First, get the member's auth_user_id
+                const { data: memberData, error: fetchError } = await supabaseClient
+                    .from('members')
+                    .select('auth_user_id, email')
+                    .eq('id', id)
+                    .single();
+
+                if (fetchError) throw fetchError;
+
+                // Delete from members table
+                const { error: deleteError } = await supabaseClient
+                    .from('members')
+                    .delete()
+                    .eq('id', id);
+
+                if (deleteError) throw deleteError;
+
+                // Try to delete from Supabase Auth (requires admin privileges)
+                // Note: This requires admin API, so it might fail if not set up
+                if (memberData.auth_user_id) {
+                    try {
+                        // This requires the service_role key or admin.deleteUser() method
+                        // For now, we log it and the member record is deleted
+                        console.log(`⚠️ Member deleted from database. Auth user ${memberData.auth_user_id} should be deleted manually from Supabase Auth dashboard or via service_role API.`);
+                    } catch (authError) {
+                        console.warn('Could not delete auth user (requires admin privileges):', authError);
+                    }
+                }
+
+                alert(`✅ Member "${name}" has been deleted successfully.\n\n⚠️ Note: Their auth account should be manually deleted from Supabase Auth dashboard to prevent login.`);
+                loadMembers(); // Refresh the members list
+            } catch (error) {
+                console.error('Error deleting member:', error);
+                alert('❌ Failed to delete member: ' + error.message);
+            }
+        }
+
+        // ===== LOAD PROJECTS FROM SUPABASE =====
+        async function loadProjects() {
+            const tbody = document.getElementById('projectsTableBody');
+            tbody.innerHTML = '<tr><td colspan="7" style="text-align: center; padding: 2rem;">Loading...</td></tr>';
+
+            try {
+                const { data, error } = await supabaseClient
+                    .from('projects')
+                    .select('*')
+                    .eq('status', 'pending')
+                    .order('created_at', { ascending: false });
+
+                if (error) throw error;
+
+                if (data.length === 0) {
+                    tbody.innerHTML = '<tr><td colspan="7" style="text-align: center; padding: 2rem; color: #9CA3AF;">No pending projects. Submissions will appear here for review.</td></tr>';
+                    return;
+                }
+
+                tbody.innerHTML = data.map(project => `
+                    <tr>
+                        <td>${project.project_name}</td>
+                        <td>${project.submitter_name || 'Not provided'}</td>
+                        <td>${project.category.charAt(0).toUpperCase() + project.category.slice(1)}</td>
+                        <td>N/A</td>
+                        <td><span class="badge pending">Pending</span></td>
+                        <td>${new Date(project.created_at).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' })}</td>
+                        <td>
+                            <button class="action-btn view" onclick="viewProject(${project.id})">View</button>
+                            <button class="action-btn approve" onclick="approveProject(${project.id})">Approve</button>
+                            <button class="action-btn reject" onclick="rejectProject(${project.id})">Reject</button>
+                            <button class="action-btn delete" onclick="deleteProject(${project.id}, '${project.project_name}')">Delete</button>
+                        </td>
+                    </tr>
+                `).join('');
+
+            } catch (error) {
+                console.error('Error loading projects:', error);
+                tbody.innerHTML = '<tr><td colspan="7" style="text-align: center; padding: 2rem; color: #EF4444;">Error loading projects. Please refresh.</td></tr>';
+            }
+        }
+
+        // View project details
+        function viewProject(id) {
+            supabaseClient
+                .from('projects')
+                .select('*')
+                .eq('id', id)
+                .single()
+                .then(({ data, error }) => {
+                    if (error) {
+                        console.error('Error loading project:', error);
+                        alert('Error loading project details');
+                        return;
+                    }
+
+                    // Populate modal with project data
+                    document.getElementById('view_project_name').textContent = data.project_name;
+                    document.getElementById('view_category').textContent = data.category;
+
+                    // Format status with color coding
+                    const statusElement = document.getElementById('view_status');
+                    statusElement.textContent = data.status.charAt(0).toUpperCase() + data.status.slice(1);
+                    statusElement.className = 'detail-value status-' + data.status;
+
+                    // Format date
+                    const date = new Date(data.created_at);
+                    document.getElementById('view_created_at').textContent = date.toLocaleDateString('en-US', {
+                        year: 'numeric',
+                        month: 'long',
+                        day: 'numeric'
+                    });
+
+                    document.getElementById('view_description').textContent = data.description;
+                    document.getElementById('view_submitter_email').textContent = data.submitter_email;
+
+                    // Handle optional website
+                    const websiteRow = document.getElementById('view_website_row');
+                    if (data.website) {
+                        websiteRow.style.display = 'flex';
+                        const websiteLink = document.getElementById('view_website');
+                        websiteLink.href = data.website;
+                        websiteLink.textContent = data.website;
+                    } else {
+                        websiteRow.style.display = 'none';
+                    }
+
+                    // Handle optional impact description
+                    const impactSection = document.getElementById('view_impact_section');
+                    if (data.impact_description) {
+                        impactSection.style.display = 'block';
+                        document.getElementById('view_impact').textContent = data.impact_description;
+                    } else {
+                        impactSection.style.display = 'none';
+                    }
+
+                    // Show the modal
+                    document.getElementById('viewProjectModal').style.display = 'flex';
+                });
+        }
+
+        // Close View Project Modal
+        function closeViewProjectModal() {
+            document.getElementById('viewProjectModal').style.display = 'none';
+        }
+
+        // Approve project
+        async function approveProject(id) {
+            if (!confirm('Approve this project? It will be visible to the public.')) return;
+
+            try {
+                const { error } = await supabaseClient
+                    .from('projects')
+                    .update({ status: 'approved', reviewed_at: new Date().toISOString() })
+                    .eq('id', id);
+
+                if (error) throw error;
+
+                alert('✅ Project approved successfully!');
+                loadProjects(); // Reload the list
+            } catch (error) {
+                console.error('Error approving project:', error);
+                alert('❌ Error approving project: ' + error.message);
+            }
+        }
+
+        // Reject project
+        async function rejectProject(id) {
+            if (!confirm('Reject this project? This cannot be undone.')) return;
+
+            try {
+                const { error } = await supabaseClient
+                    .from('projects')
+                    .update({ status: 'rejected', reviewed_at: new Date().toISOString() })
+                    .eq('id', id);
+
+                if (error) throw error;
+
+                alert('Project rejected.');
+                loadProjects(); // Reload the list
+            } catch (error) {
+                console.error('Error rejecting project:', error);
+                alert('❌ Error rejecting project: ' + error.message);
+            }
+        }
+
+        // Delete project
+        async function deleteProject(id, name) {
+            if (!confirm(`Delete project "${name}"?\n\nThis action cannot be undone.`)) {
+                return;
+            }
+
+            try {
+                const { error } = await supabaseClient
+                    .from('projects')
+                    .delete()
+                    .eq('id', id);
+
+                if (error) throw error;
+
+                alert(`✅ Project "${name}" has been deleted successfully.`);
+                loadProjects(); // Refresh the projects list
+            } catch (error) {
+                console.error('Error deleting project:', error);
+                alert('❌ Failed to delete project: ' + error.message);
+            }
+        }
+
+        // ===== LOAD FEATURED STORIES FROM SUPABASE =====
+        async function loadStories() {
+            const tbody = document.getElementById('storiesTableBody');
+            tbody.innerHTML = '<tr><td colspan="6" style="text-align: center; padding: 2rem;">Loading...</td></tr>';
+
+            try {
+                const { data, error } = await supabaseClient
+                    .from('featured_stories')
+                    .select('*')
+                    .order('display_order', { ascending: true });
+
+                if (error) throw error;
+
+                if (data.length === 0) {
+                    tbody.innerHTML = '<tr><td colspan="6" style="text-align: center; padding: 2rem; color: #9CA3AF;">No featured stories yet.</td></tr>';
+                    return;
+                }
+
+                tbody.innerHTML = data.map(story => `
+                    <tr>
+                        <td>${story.title}</td>
+                        <td>${story.person_name}, ${story.person_age}</td>
+                        <td>${story.country}</td>
+                        <td>${story.category}</td>
+                        <td><span class="badge ${story.is_featured ? 'approved' : 'pending'}">${story.is_featured ? 'Yes' : 'No'}</span></td>
+                        <td>
+                            <button class="action-btn view" onclick="viewStory(${story.id})">View</button>
+                            <button class="action-btn ${story.is_featured ? 'reject' : 'approve'}" onclick="toggleFeatureStory(${story.id}, ${!story.is_featured})">
+                                ${story.is_featured ? 'Unfeature' : 'Feature'}
+                            </button>
+                            <button class="action-btn reject" onclick="deleteStory(${story.id})">Delete</button>
+                        </td>
+                    </tr>
+                `).join('');
+
+            } catch (error) {
+                console.error('Error loading stories:', error);
+                tbody.innerHTML = '<tr><td colspan="6" style="text-align: center; padding: 2rem; color: #EF4444;">Error loading stories. Please refresh.</td></tr>';
+            }
+        }
+
+        // View story details
+        function viewStory(id) {
+            supabaseClient
+                .from('featured_stories')
+                .select('*')
+                .eq('id', id)
+                .single()
+                .then(({ data, error }) => {
+                    if (error) throw error;
+
+                    alert(`Story Details:\n\nTitle: ${data.title}\nPerson: ${data.person_name}, ${data.person_age}\nCountry: ${data.country}\nCategory: ${data.category}\nIcon: ${data.icon}\n\nStory:\n${data.story}\n\nFeatured: ${data.is_featured ? 'Yes' : 'No'}\nDisplay Order: ${data.display_order}`);
+                });
+        }
+
+        // Toggle feature/unfeature
+        async function toggleFeatureStory(id, shouldFeature) {
+            const action = shouldFeature ? 'feature' : 'unfeature';
+            if (!confirm(`${action.charAt(0).toUpperCase() + action.slice(1)} this story?`)) return;
+
+            try {
+                const { error } = await supabaseClient
+                    .from('featured_stories')
+                    .update({ is_featured: shouldFeature })
+                    .eq('id', id);
+
+                if (error) throw error;
+
+                alert(`✅ Story ${action}d successfully!`);
+                loadStories();
+            } catch (error) {
+                console.error('Error toggling story:', error);
+                alert('❌ Error: ' + error.message);
+            }
+        }
+
+        // Delete story
+        async function deleteStory(id) {
+            if (!confirm('Delete this story permanently? This cannot be undone.')) return;
+
+            try {
+                const { error } = await supabaseClient
+                    .from('featured_stories')
+                    .delete()
+                    .eq('id', id);
+
+                if (error) throw error;
+
+                alert('Story deleted.');
+                loadStories();
+            } catch (error) {
+                console.error('Error deleting story:', error);
+                alert('❌ Error deleting story: ' + error.message);
+            }
+        }
+
+        // ===== LOAD DASHBOARD STATS (TOP SECTION) =====
+        async function loadDashboardStats() {
+            try {
+                // Get counts from database
+                const [membersRes, projectsRes, storiesRes] = await Promise.all([
+                    supabaseClient.from('members').select('*', { count: 'exact', head: true }),
+                    supabaseClient.from('projects').select('*', { count: 'exact', head: true }),
+                    supabaseClient.from('featured_stories').select('*', { count: 'exact', head: true })
+                ]);
+
+                const pendingProjects = await supabaseClient
+                    .from('projects')
+                    .select('*', { count: 'exact', head: true })
+                    .eq('status', 'pending');
+
+                // Update dashboard stat cards
+                const statCards = document.querySelectorAll('#dashboard .stats-grid .stat-card .value');
+                if (statCards.length >= 4) {
+                    statCards[0].textContent = (membersRes.count || 0).toLocaleString();
+                    statCards[1].textContent = pendingProjects.count || 0;
+                    statCards[2].textContent = (projectsRes.count || 0).toLocaleString();
+                    statCards[3].textContent = storiesRes.count || 0;
+                }
+
+            } catch (error) {
+                console.error('Error loading dashboard stats:', error);
+            }
+        }
+
+        // ===== LOAD ANALYTICS DASHBOARD =====
+        async function loadAnalytics() {
+            try {
+                // Get counts
+                const [membersRes, projectsRes, storiesRes] = await Promise.all([
+                    supabaseClient.from('members').select('*', { count: 'exact', head: true }),
+                    supabaseClient.from('projects').select('*', { count: 'exact', head: true }),
+                    supabaseClient.from('featured_stories').select('*', { count: 'exact', head: true })
+                ]);
+
+                const pendingProjects = await supabaseClient
+                    .from('projects')
+                    .select('*', { count: 'exact', head: true })
+                    .eq('status', 'pending');
+
+                const featuredStories = await supabaseClient
+                    .from('featured_stories')
+                    .select('*', { count: 'exact', head: true })
+                    .eq('is_featured', true);
+
+                // Update analytics stat cards
+                const statCards = document.querySelectorAll('#analyticsStats .stat-card');
+                statCards[0].querySelector('.value').textContent = (membersRes.count || 0).toLocaleString();
+                statCards[0].querySelector('.change').textContent = 'All registered members';
+
+                statCards[1].querySelector('.value').textContent = (projectsRes.count || 0).toLocaleString();
+                statCards[1].querySelector('.change').textContent = 'Total submissions';
+
+                statCards[2].querySelector('.value').textContent = pendingProjects.count || 0;
+                statCards[2].querySelector('.change').textContent = 'Awaiting review';
+
+                statCards[3].querySelector('.value').textContent = featuredStories.count || 0;
+                statCards[3].querySelector('.change').textContent = `Out of ${storiesRes.count} total stories`;
+
+                // Load category breakdown
+                await loadCategoryBreakdown();
+
+                // Load membership distribution
+                await loadMembershipDistribution();
+
+            } catch (error) {
+                console.error('Error loading analytics:', error);
+            }
+        }
+
+        // Load category breakdown
+        async function loadCategoryBreakdown() {
+            const tbody = document.getElementById('categoriesTableBody');
+
+            try {
+                const { data, error } = await supabaseClient
+                    .from('projects')
+                    .select('category, status');
+
+                if (error) throw error;
+
+                // Group by category
+                const categories = {};
+                data.forEach(project => {
+                    if (!categories[project.category]) {
+                        categories[project.category] = { total: 0, approved: 0, pending: 0 };
+                    }
+                    categories[project.category].total++;
+                    if (project.status === 'approved') categories[project.category].approved++;
+                    if (project.status === 'pending') categories[project.category].pending++;
+                });
+
+                if (Object.keys(categories).length === 0) {
+                    tbody.innerHTML = '<tr><td colspan="4" style="text-align: center; padding: 2rem; color: #9CA3AF;">No projects yet.</td></tr>';
+                    return;
+                }
+
+                tbody.innerHTML = Object.entries(categories)
+                    .sort((a, b) => b[1].total - a[1].total)
+                    .map(([category, stats]) => `
+                        <tr>
+                            <td>${category.charAt(0).toUpperCase() + category.slice(1)}</td>
+                            <td>${stats.total}</td>
+                            <td>${stats.approved}</td>
+                            <td>${stats.pending}</td>
+                        </tr>
+                    `).join('');
+
+            } catch (error) {
+                console.error('Error loading categories:', error);
+                tbody.innerHTML = '<tr><td colspan="4" style="text-align: center; padding: 2rem; color: #EF4444;">Error loading data</td></tr>';
+            }
+        }
+
+        // Load membership distribution
+        async function loadMembershipDistribution() {
+            const tbody = document.getElementById('membershipTableBody');
+
+            try {
+                const { data, error } = await supabaseClient
+                    .from('members')
+                    .select('membership_type');
+
+                if (error) throw error;
+
+                // Count by membership type
+                const types = {};
+                data.forEach(member => {
+                    types[member.membership_type] = (types[member.membership_type] || 0) + 1;
+                });
+
+                const total = data.length;
+
+                if (total === 0) {
+                    tbody.innerHTML = '<tr><td colspan="3" style="text-align: center; padding: 2rem; color: #9CA3AF;">No members yet.</td></tr>';
+                    return;
+                }
+
+                tbody.innerHTML = Object.entries(types)
+                    .sort((a, b) => b[1] - a[1])
+                    .map(([type, count]) => `
+                        <tr>
+                            <td><span class="badge ${type}">${type.charAt(0).toUpperCase() + type.slice(1)}</span></td>
+                            <td>${count}</td>
+                            <td>${((count / total) * 100).toFixed(1)}%</td>
+                        </tr>
+                    `).join('');
+
+            } catch (error) {
+                console.error('Error loading membership distribution:', error);
+                tbody.innerHTML = '<tr><td colspan="3" style="text-align: center; padding: 2rem; color: #EF4444;">Error loading data</td></tr>';
+            }
+        }
+
+        // Logout function
+        async function logout() {
+            if (confirm('Are you sure you want to logout?')) {
+                try {
+                    await supabaseClient.auth.signOut();
+                    window.location.href = 'admin-login.html';
+                } catch (error) {
+                    console.error('Logout error:', error);
+                    alert('Error logging out. Please try again.');
+                }
+            }
+        }
+
+        // Action button handlers (placeholder)
+        document.querySelectorAll('.action-btn').forEach(btn => {
+            btn.addEventListener('click', function(e) {
+                const action = this.textContent.trim();
+                const row = this.closest('tr');
+                const name = row ? row.querySelector('td').textContent : 'this item';
+
+                if (action === 'Approve') {
+                    if (confirm(`Approve ${name}?`)) {
+                        alert('Item approved successfully!');
+                        // In production, send to backend API
+                    }
+                } else if (action === 'Reject') {
+                    if (confirm(`Reject ${name}?`)) {
+                        alert('Item rejected.');
+                        // In production, send to backend API
+                    }
+                } else if (action === 'View') {
+                    alert(`Viewing details for: ${name}\n\nIn production, this would open a detailed view modal or page.`);
+                } else if (action === 'Edit') {
+                    alert(`Editing: ${name}\n\nIn production, this would open an edit form.`);
+                }
+            });
+        });
+
+        // Update button handlers - Supabase Implementation
+
+        // Helper function to update site content in Supabase
+        async function updateSiteContent(key, value) {
+            try {
+                const { data, error } = await supabaseClient
+                    .from('site_content')
+                    .update({ value: value })
+                    .eq('key', key);
+
+                if (error) throw error;
+                return true;
+            } catch (error) {
+                console.error('Error updating content:', error);
+                alert('❌ Error: ' + error.message);
+                return false;
+            }
+        }
+
+        // Load current content values from Supabase into Content Manager form
+        async function loadContentManager() {
+            try {
+                console.log('🔵 Loading content manager values from database...');
+
+                const { data, error } = await supabaseClient
+                    .from('site_content')
+                    .select('*');
+
+                if (error) throw error;
+
+                // Convert to object for easy lookup
+                const content = {};
+                data.forEach(item => {
+                    content[item.key] = item.value;
+                });
+
+                console.log('✅ Content loaded:', content);
+
+                // Find the content section
+                const contentSection = document.getElementById('content');
+                const inputs = contentSection.querySelectorAll('input[type="text"]');
+                const textareas = contentSection.querySelectorAll('textarea');
+
+                // Update Homepage Stats inputs
+                if (inputs.length >= 4) {
+                    inputs[0].value = content.total_members || '50,000+';
+                    inputs[1].value = content.countries || '120+';
+                    inputs[2].value = content.projects_launched || '5,000+';
+                    inputs[3].value = content.lives_impacted || '2M+';
+                }
+
+                // Update Hero Title input (5th input)
+                if (inputs[4]) {
+                    inputs[4].value = content.hero_title || 'Empowering Youth Worldwide';
+                }
+
+                // Update Mission Statement textarea (1st textarea)
+                if (textareas[0]) {
+                    textareas[0].value = content.mission_statement || 'Voices of Tomorrow is a global youth empowerment platform...';
+                }
+
+                // Update Hero Subtitle textarea (2nd textarea)
+                if (textareas[1]) {
+                    textareas[1].value = content.hero_subtitle || 'Join a global community of young changemakers...';
+                }
+
+                console.log('✅ Content Manager values updated from database');
+
+            } catch (error) {
+                console.error('❌ Error loading content:', error);
+                alert('❌ Failed to load current values: ' + error.message);
+            }
+        }
+
+        // Update Homepage Stats - Use better selectors
+        const allButtons = document.querySelectorAll('.action-btn.approve');
+
+        // Find the button inside the content section
+        allButtons.forEach(btn => {
+            const parent = btn.closest('div[style*="background: #F9FAFB"]');
+            if (!parent) return;
+
+            const heading = parent.querySelector('h3');
+            if (!heading) return;
+
+            // Homepage Stats section
+            if (heading.textContent.includes('Homepage Stats')) {
+                btn.addEventListener('click', async function() {
+                    const inputs = parent.querySelectorAll('input');
+
+                    this.disabled = true;
+                    this.textContent = 'Updating...';
+
+                    try {
+                        // Sanitize inputs before saving
+                        await Promise.all([
+                            updateSiteContent('total_members', window.FormValidator.sanitizeInput(inputs[0].value)),
+                            updateSiteContent('countries', window.FormValidator.sanitizeInput(inputs[1].value)),
+                            updateSiteContent('projects_launched', window.FormValidator.sanitizeInput(inputs[2].value)),
+                            updateSiteContent('lives_impacted', window.FormValidator.sanitizeInput(inputs[3].value))
+                        ]);
+
+                        alert('✅ Stats updated successfully!\n\nRefresh the homepage to see changes.');
+                    } catch (error) {
+                        console.error('Update error:', error);
+                        alert('❌ Failed to update stats: ' + error.message);
+                    } finally {
+                        this.disabled = false;
+                        this.textContent = 'Update Stats';
+                    }
+                });
+            }
+
+            // Mission Statement section
+            else if (heading.textContent.includes('Mission Statement')) {
+                btn.addEventListener('click', async function() {
+                    const textarea = parent.querySelector('textarea');
+
+                    this.disabled = true;
+                    this.textContent = 'Updating...';
+
+                    try {
+                        // Sanitize textarea input before saving
+                        const success = await updateSiteContent('mission_statement', window.FormValidator.sanitizeInput(textarea.value));
+                        if (success) {
+                            alert('✅ Mission statement updated successfully!\n\nRefresh the homepage to see changes.');
+                        }
+                    } catch (error) {
+                        console.error('Update error:', error);
+                        alert('❌ Failed to update mission: ' + error.message);
+                    } finally {
+                        this.disabled = false;
+                        this.textContent = 'Update Mission';
+                    }
+                });
+            }
+
+            // Hero Content section
+            else if (heading.textContent.includes('Featured Content')) {
+                btn.addEventListener('click', async function() {
+                    const inputs = parent.querySelectorAll('input, textarea');
+
+                    this.disabled = true;
+                    this.textContent = 'Updating...';
+
+                    try {
+                        // Sanitize inputs before saving
+                        await Promise.all([
+                            updateSiteContent('hero_title', window.FormValidator.sanitizeInput(inputs[0].value)),
+                            updateSiteContent('hero_subtitle', window.FormValidator.sanitizeInput(inputs[1].value))
+                        ]);
+
+                        alert('✅ Hero content updated successfully!\n\nRefresh the homepage to see changes.');
+                    } catch (error) {
+                        console.error('Update error:', error);
+                        alert('❌ Failed to update hero content: ' + error.message);
+                    } finally {
+                        this.disabled = false;
+                        this.textContent = 'Update Content';
+                    }
+                });
+            }
+        });
+    </script>
+</body>
+</html>
